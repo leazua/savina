@@ -26,7 +26,8 @@ const skills = [
 ];
 export const team = [
   {
-    id:'quan', name:'Hoàng Minh Quân', role:['Product/Project Coordinator - UIX','Điều phối sản phẩm và dự án - UIX']
+    id:'quan', name:'Hoàng Minh Quân', role:['Product/Project Coordinator - UIX','Điều phối sản phẩm và dự án - UIX'],
+    shortRole:['Product Coordinator','Điều phối sản phẩm']
   },
   {
     id:'phuoc', name:'Đặng Như Phước', role:['Full-stack & AI Engineer','Kỹ sư Full-stack & AI']

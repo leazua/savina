@@ -78,7 +78,7 @@ function roster(){
   const list=$('#members'), lens=$('#team-lens');
   list.innerHTML=team.map((p,i)=>`<a id="member-${p.id}" href="#profile/${p.id}">
     ${face(p.id)}<span class="identity"><span class="member-name">${p.name}</span>
-    <span class="member-role">${loc(p.role)}</span></span>${arrow}</a>`).join('');
+    <span class="member-role">${loc(p.shortRole??p.role)}</span></span>${arrow}</a>`).join('');
   const show=(i,animate=true)=>{
     activePerson=i;
     [...list.children].forEach((el,n)=>el.classList.toggle('previewing',i===n));
