@@ -220,8 +220,8 @@ export const profiles = {
       {
         "name": "JetODE: Efficient Depth Completion via Surface Jet Evolution",
         "detail": [
-          "First author of a manuscript on combining sparse LiDAR and color images to estimate depth.",
-          "Tác giả thứ nhất của bản thảo nghiên cứu ước tính độ sâu từ LiDAR thưa và ảnh màu."
+          "Co-first author of the manuscript on reconstructing depth maps from color images and sparse LiDAR measurements.",
+          "Đồng tác giả thứ nhất của bản thảo nghiên cứu về cách tái tạo bản đồ độ sâu từ ảnh màu và dữ liệu LiDAR thưa."
         ],
         "period": "",
         "url": "https://phuoc-os.vercel.app/research/depth-completion"
@@ -518,8 +518,8 @@ export const profiles = {
       {
         "name": "JetODE: Efficient Depth Completion via Surface Jet Evolution",
         "detail": [
-          "Co-author of the manuscript on reconstructing depth maps from color images and sparse LiDAR measurements.",
-          "Đồng tác giả bản thảo nghiên cứu về cách tái tạo bản đồ độ sâu từ ảnh màu và dữ liệu LiDAR thưa."
+          "Co-first author of the manuscript on reconstructing depth maps from color images and sparse LiDAR measurements.",
+          "Đồng tác giả thứ nhất của bản thảo nghiên cứu về cách tái tạo bản đồ độ sâu từ ảnh màu và dữ liệu LiDAR thưa."
         ],
         "period": "",
         "url": "https://phuoc-os.vercel.app/research/depth-completion"
@@ -2101,7 +2101,7 @@ export const projects = [
     "parts": [
       {
         "member": "phuoc",
-        "role": ["First author", "Tác giả thứ nhất"],
+        "role": ["Co-first author", "Đồng tác giả thứ nhất"],
         "detail": [
           "Phước designed the model and evaluated it on KITTI. The small variant ran in about 46 milliseconds per frame on a Jetson Orin NX.",
           "Phước thiết kế mô hình và đánh giá trên bộ dữ liệu KITTI. Phiên bản nhỏ xử lý mỗi khung hình trong khoảng 46 mili giây trên Jetson Orin NX."
@@ -2111,7 +2111,7 @@ export const projects = [
       },
       {
         "member": "phat",
-        "role": ["Co-author", "Đồng tác giả"],
+        "role": ["Co-first author", "Đồng tác giả thứ nhất"],
         "detail": [
           "Phát worked with Phước on JetODE to estimate the distance to objects in street scenes.",
           "Phát cùng Phước nghiên cứu cách dùng JetODE để ước tính khoảng cách đến các vật thể trong ảnh đường phố."
