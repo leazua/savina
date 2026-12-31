@@ -43,9 +43,21 @@ for(const url of pages){
   titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
   descriptions.add(html.match(/name="description" content="([^"]+)"/)[1]);
   for(const m of html.matchAll(/(?:src|href)="(\/static\/[^"]+)"/g))assert(fs.existsSync(path.join(root,m[1])),m[1]);
+  // Check resource hints against the content that will actually be displayed.
+  const posters=[...html.matchAll(/<link rel="preload" as="image" href="([^"]+)"/g)].map(m=>m[1]);
+  const head=html.split('</head>',1)[0];
+  assert.equal(head.match(/rel="preload" as="font"/g)?.length,2,url);
+  assert(!head.includes("href='/assets/")&&!head.includes('href="assets/'),url);
+  assert(head.includes("pre.rel='modulepreload'")&&head.indexOf("pre.rel='modulepreload'")<head.indexOf('rel="stylesheet"'),url);
   if(home){
+    assert.equal(new URL(image).pathname,lang==='vi'?'/share/home-vi.jpg':'/share/home.jpg',url);
+    assert.deepEqual(posters,[],url);
     for(const id of caseIds)assert(html.includes('href="'+pathname+'projects/'+id+'"'),id);
   }else{
+    const intro=html.match(/<header class="case-intro">([\s\S]+?)<\/header>/)?.[1];
+    assert(intro,url);
+    const cover=intro.match(/<img [^>]*src="(\/static\/[^"]+)"/)?.[1];
+    assert.deepEqual(posters,cover?[cover]:[],url);
     assert.equal(html.match(/class="case-section"/g)?.length,4,url);
     assert(html.includes('data-case="'+pathname.split('/').at(-1)+'"'));
     assert(html.includes(lang==='vi'?'<h2>Công nghệ</h2>':'<h2>Tech</h2>'));

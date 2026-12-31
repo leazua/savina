@@ -63,9 +63,9 @@ const css=Array.from(template.matchAll(styleLinks),m=>read(m[1])).join('\n').rep
 const styleUrl='/static/site-'+hash(css)+'.css';
 write(styleUrl,css);
 const base=template.replace(styleLinks,'').replace('href="favicon.svg?mono"','href="/favicon.svg"')
-  .replace('href="assets/inter.woff2"',`href="${prefix}inter.woff2"`)
+  .replaceAll('href="assets/',`href="${prefix}`)
   .replace("pre.href='space.js'",`pre.href='${entry('space.js')}'`)
-  .replace("tile.href='/assets/","tile.href='"+prefix)
+  .replaceAll(".href='/assets/",".href='"+prefix)
   .replace('src="main.js"',`src="${entry('main.js')}"`)
   // The inline renderer hint must run before the blocking stylesheet.
   .replace('  <script type="module"',`  <link rel="stylesheet" href="${styleUrl}">\n  <script type="module"`);
@@ -86,7 +86,7 @@ for(const lang of ['en','vi']){
   const shell=translate(base,lang);
   const label=data=>escape(Array.isArray(data)?data[Number(vi)]:data);
   for(const id of [null,...caseIds]){
-    const page=seo({lang,id,image:'/share/'+(id||'home')+'.jpg'});
+    const page=seo({lang,id});
     urls.push(page.url);
     let html=shell.replace(/<meta name="description"[^>]*>\s*<title>[^<]*<\/title>/,()=>page.head);
     if(!id){
@@ -102,6 +102,13 @@ for(const lang of ['en','vi']){
       // The client reuses the complete article and binds its interactive controls.
       // Keep the homepage inert and out of the initial accessibility tree.
       const article=page.article.replaceAll('"/assets/','"'+prefix);
+      // Give the first visible project image the same head start as the
+      // fonts. A metric-only cover should never preload a later exhibit.
+      const intro=article.split('</header>',1)[0];
+      const cover=intro.match(/<img [^>]*src="([^"]+)"/)?.[1];
+      if(cover?.startsWith(prefix)){
+        html=html.replace('  <link rel="icon"',`  <link rel="preload" as="image" href="${escape(cover)}" fetchpriority="high">\n  <link rel="icon"`);
+      }
       html=html.replace('<html lang=', '<html class="detail-open" lang=')
         .replace('  <main>', '  <template id="home-shell"><main inert>')
         .replace('</main>', '</main></template>')

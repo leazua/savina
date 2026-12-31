@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://savina-ai.vercel.app/vi/"><img src="../dist/assets/projects/quan-savina-website.webp" width="100%" alt="SAVINA bên cạnh hố đen trong cảnh mở đầu"></a>
+  <a href="https://savina-ai.vercel.app/vi/"><img src="../dist/share/home-vi.jpg" width="100%" alt="Trang chủ SAVINA bằng tiếng Việt với cảnh hố đen trong vũ trụ"></a>
 </p>
 
 <p align="center">

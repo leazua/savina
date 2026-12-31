@@ -8,6 +8,7 @@
   <title>SAVINA — AI Software Team</title>
   <link rel="icon" href="favicon.svg?mono" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/inter-vn.woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="demos.css">
   <link rel="stylesheet" href="night.css">
@@ -32,7 +33,15 @@
       const detail=/^#(project|profile)\//.test(location.hash)||location.pathname.includes('/projects/');
       root.classList.toggle('reduced',reduce);
       root.classList.toggle('detail-open',detail);
-      if(!reduce&&!detail&&(!location.hash||location.hash==='#home')){
+      const opening=!detail&&(!location.hash||location.hash==='#home');
+      if(reduce&&opening){
+        // The reduced-motion opening is a CSS background. Request just the
+        // matching still without waiting for the stylesheet to arrive.
+        const poster=document.createElement('link');
+        poster.rel='preload';poster.as='image';poster.fetchPriority='high';
+        poster.href='/assets/'+(matchMedia('(max-aspect-ratio:4/5)').matches?'hero-m.webp':'hero.webp');
+        document.head.append(poster);
+      }else if(opening){
         const pre=document.createElement('link');
         pre.rel='modulepreload';
         pre.fetchPriority='high';

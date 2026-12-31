@@ -21,7 +21,7 @@ export function syncHead(route,vi){
     document.title=document.querySelector('meta[property="og:title"]').content;
     return;
   }
-  const {head}=seo({id,lang,image:'/share/'+(id||'home')+'.jpg',article:false});
+  const {head}=seo({id,lang,article:false});
   const prev=document.head.querySelectorAll('title, meta[name="description"],link[rel="canonical"],link[hreflang],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]');
   prev.forEach(el=>el.remove());
   document.head.insertAdjacentHTML('beforeend',head);

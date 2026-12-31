@@ -136,7 +136,8 @@ export function seo({ id = null, lang = 'en', image, article = true, canonicalOr
   const description = t(...(descriptions ?? cases[id].intro ?? project.summary));
   const projectName = project && (cases[id].title || project.name);
   const name = Array.isArray(projectName) ? t(...projectName) : projectName;
-  const picture = image ? new URL(image, origin).href : null;
+  const cover = image ?? '/share/' + (id || t('home', 'home-vi')) + '.jpg';
+  const picture = cover ? new URL(cover, origin).href : null;
   const org = { '@id': origin + '/#organization' };
   const site = { '@id': origin + '/#website' };
   const page = { '@id': url + '#webpage' };

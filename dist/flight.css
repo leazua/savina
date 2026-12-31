@@ -59,6 +59,7 @@ html:not(.reduced) :is(.hero-title,.meta,.about,.beat.active,#nav .brand span,.f
 .planet-still{--frame:url(assets/planet.webp)}
 .desk-still{--frame:url(assets/desk.webp)}
 .reduced .about{position:relative;visibility:visible;opacity:1;height:100svh;background:linear-gradient(#02050b58,#02050b77),var(--frame) center/cover}
+.detail-open.reduced .about{background-image:none}
 .reduced .flight-path{display:none}
 .reduced #about{top:100svh}
 @media(max-aspect-ratio:11/10){
