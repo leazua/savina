@@ -35,7 +35,9 @@ write('.savina-output','Generated from dist/ by scripts/build.mjs');
 fs.cpSync(assets,path.join(out,prefix),{recursive:true});
 fs.cpSync(path.join(source,'share'),path.join(out,'share'),{recursive:true});
 write('favicon.svg',read('favicon.svg'));
+write('license.txt',fs.readFileSync(path.join(root,'LICENSE')));
 write('three.license.txt',read('vendor/three.license.txt'));
+write('inter-license.txt',read('assets/inter-license.txt'));
 
 const result=await build({
   absWorkingDir:root,entryPoints:['dist/main.js'],bundle:true,splitting:true,

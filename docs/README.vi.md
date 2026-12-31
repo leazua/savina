@@ -39,6 +39,12 @@ Mỗi dự án có bốn phần **Vấn đề**, **Giải pháp**, **Công ngh�
 | [**S.C.E.N.T.**](https://savina-ai.vercel.app/vi/projects/scent) | Mô tả mùi hương và thử những chai nước hoa được gợi ý ngay trên kệ thông minh. |
 | [**Software Factory**](https://savina-ai.vercel.app/vi/projects/software-factory) | Theo dõi một yêu cầu tính năng từ bản mẫu đến GitHub Issues, kiểm thử và môi trường staging. |
 
+## Bản quyền và quyền sử dụng
+
+**© 2026 SAVINA và các tác giả tương ứng. Bảo lưu mọi quyền.** Trước khi sử dụng lại mã nguồn, thiết kế hoặc nội dung gốc của website, bạn cần được đồng ý bằng văn bản. Khi [gửi email xin phép](mailto:quanh4722@gmail.com?subject=SAVINA%20reuse%20request), hãy đính kèm đường dẫn đến nội dung và mô tả mục đích sử dụng.
+
+Xem [điều khoản đầy đủ](../LICENSE) và [nguồn tài nguyên của bên thứ ba](../THIRD_PARTY_NOTICES.md). Thư viện, phông chữ, dữ liệu bản đồ và các tài nguyên của bên thứ ba vẫn tuân theo điều khoản riêng.
+
 ## Chạy trên máy
 
 Dùng Node.js 22 trở lên và pnpm.

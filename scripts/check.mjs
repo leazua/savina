@@ -6,6 +6,13 @@ import { fileURLToPath } from 'node:url';
 import { caseIds } from './seo.mjs';
 const root=fileURLToPath(new URL('../public/',import.meta.url));
 const read=key=>fs.readFileSync(path.join(root,key),'utf8');
+for(const [output,source] of [
+  ['license.txt','LICENSE'],
+  ['three.license.txt','dist/vendor/three.license.txt'],
+  ['inter-license.txt','dist/assets/inter-license.txt']
+]){
+  assert.equal(read(output),read('../'+source),output+' must match '+source);
+}
 const pages=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 const unique=new Set(pages),titles=new Set(),descriptions=new Set();
 assert.equal(pages.length,2*(caseIds.length+1));
@@ -15,6 +22,9 @@ for(const url of pages){
   const {pathname}=new URL(url), lang=pathname.startsWith('/vi/')?'vi':'en';
   const home=pathname.endsWith('/');
   const html=read(pathname+(home?'index.html':'.html'));
+  const license=html.match(/<a href="\/license\.txt"[^>]*>([^<]+)<\/a>/);
+  assert.equal(license?.[1],lang==='vi'?'Bảo lưu mọi quyền.':'All rights reserved.',url);
+  assert(html.includes('href="https://www.openstreetmap.org/copyright"'),url);
   assert(html.includes('lang="'+lang+'"'));
   assert(html.includes('<link rel="canonical" href="'+url+'">'));
   assert.equal(html.match(/rel="canonical"/g)?.length,1);

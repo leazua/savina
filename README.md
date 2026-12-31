@@ -39,6 +39,12 @@ Each link opens a case study with **Problem**, **Solution**, **Tech** and **Impa
 | [**S.C.E.N.T.**](https://savina-ai.vercel.app/projects/scent) | Find a fragrance by describing a scent, then try the suggested bottles at a smart shelf. |
 | [**Software Factory**](https://savina-ai.vercel.app/projects/software-factory) | Follow a feature request from prototype to GitHub issues, tested code and staging. |
 
+## License and permissions
+
+**© 2026 SAVINA and the respective contributors. All rights reserved.** Please [request written permission](mailto:quanh4722@gmail.com?subject=SAVINA%20reuse%20request) before reusing the site's original code, design or content. Include a link to the material and explain how you plan to use it.
+
+See the [full terms](./LICENSE) and [third-party notices](./THIRD_PARTY_NOTICES.md). Libraries, fonts, map data and other third-party materials retain their own terms.
+
 ## Run locally
 
 Use Node.js 22 or newer and pnpm.

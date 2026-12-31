@@ -35,6 +35,11 @@
   color: var(--copy);
 }
 #contact .foot-bottom .brand { color: var(--type) }
+#contact a[rel~="license"] {
+  display: inline-block;
+  text-decoration: underline #5a7487;
+  text-underline-offset: .23em;
+}
 #contact .osm-credit { color: var(--muted); text-decoration-color: #5a7487 }
 @media (hover:hover) {
   #diagram .dm-controls button:hover,

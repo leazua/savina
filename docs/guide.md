@@ -21,15 +21,15 @@ File paths in this guide start at the repository root. Edit `dist/` and run `pnp
 - The visual sequences use simulated activity and illustrative data. They do not request microphone, camera, email or document access. The reduced-motion alternatives are in `dist/assets`. The language and motion preferences are saved in the current browser.
 - The contact button opens the visitor’s email application. It currently uses Quân’s public address.
 
-Three.js and Inter are included locally with their license files in `dist/vendor` and `dist/assets`.
-
 ## Scene credits and licenses
 
-- Street segments, river banks, parks and building footprints in dist/saigon.js © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The transformed geographic data in that file is provided under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The local origin is 10.79510° N, 106.72183° E. Heights of surrounding buildings, some outlines and traffic are illustrative.
+See [SAVINA's terms](../LICENSE) for the team's original work and [third-party notices](../THIRD_PARTY_NOTICES.md) for the source files, credits and licenses. Keep the Three.js and Inter license texts with their respective files and the OpenStreetMap credit visible in the footer.
+
+- [City data](../THIRD_PARTY_NOTICES.md#map-and-globe) comes from OpenStreetMap. Heights of surrounding buildings, some outlines and traffic are illustrative.
 - The structure of the tower follows the [Atkins Landmark 81 design case study](https://www.atkinsrealis.com/~/media/Files/A/atkinsrealis/download-centre/en/case-study/landmark-case-study.pdf). Intermediate terrace heights are estimated. The two decks use the dimensions of [Saigon Bridge 2](https://tphcm.chinhphu.vn/tphcm-khoi-cong-cau-sai-gon-2-1018424.htm) as a guide.
-- The seated office figure is adapted from Male.fbx in [Low Poly Character Template by fadilzzakfanzz](https://www.cgtrader.com/free-3d-models/character/human-anatomy/low-poly-character-template-free-3d-asset). The application uses the dressed, posed figure with hand and head movements. The original FBX and Blender templates are excluded. Keep the character integrated in this scene. See the original listing for the terms of any separate use.
+- The [seated office figure](../THIRD_PARTY_NOTICES.md#office-character) is posed and dressed for the scene, with animated hands and head. Keep the character integrated in the scene.
 - The new opening is rendered by `dist/universe.js` with original shaders for lensing, accretion, gas and the solar flyby. `cockpit.js`, `asteroids.js` and `earth.js` share the WebGL context. The night side faces the observer as the view approaches southern Vietnam. This is a visual journey with compressed distances. The office is a fictional setting. The Approach link opens the client discovery step before the six capability scenes.
-- Geography uses [Natural Earth land data](https://www.naturalearthdata.com/about/terms-of-use/), [NASA Earth Observatory night lights](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) by Joshua Stevens using Suomi NPP VIIRS data from Miguel Román, NASA GSFC, and [NASA Blue Marble cloud cover](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/). The textures are local map data for the globe.
+- The [globe textures](../THIRD_PARTY_NOTICES.md#map-and-globe) combine Natural Earth land data with NASA Earth Observatory night lights and cloud cover.
 - Visual references include [Fantik Studio](https://fantik.studio/) for the space flight and [Pheratech](https://www.pheratech.com/) for the scanner scenes.
 
 ## How the team totals are counted
