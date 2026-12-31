@@ -518,8 +518,8 @@ export const profiles = {
       {
         "name": "JetODE: Efficient Depth Completion via Surface Jet Evolution",
         "detail": [
-          "Contributed to research on reconstructing depth maps from color images and sparse LiDAR measurements.",
-          "Tham gia nghiên cứu cách tái tạo bản đồ độ sâu từ ảnh màu và dữ liệu LiDAR thưa."
+          "Co-author of the manuscript on reconstructing depth maps from color images and sparse LiDAR measurements.",
+          "Đồng tác giả bản thảo nghiên cứu về cách tái tạo bản đồ độ sâu từ ảnh màu và dữ liệu LiDAR thưa."
         ],
         "period": "",
         "url": "https://phuoc-os.vercel.app/research/depth-completion"
@@ -2101,6 +2101,7 @@ export const projects = [
     "parts": [
       {
         "member": "phuoc",
+        "role": ["First author", "Tác giả thứ nhất"],
         "detail": [
           "Phước designed the model and evaluated it on KITTI. The small variant ran in about 46 milliseconds per frame on a Jetson Orin NX.",
           "Phước thiết kế mô hình và đánh giá trên bộ dữ liệu KITTI. Phiên bản nhỏ xử lý mỗi khung hình trong khoảng 46 mili giây trên Jetson Orin NX."
@@ -2110,6 +2111,7 @@ export const projects = [
       },
       {
         "member": "phat",
+        "role": ["Co-author", "Đồng tác giả"],
         "detail": [
           "Phát worked with Phước on JetODE to estimate the distance to objects in street scenes.",
           "Phát cùng Phước nghiên cứu cách dùng JetODE để ước tính khoảng cách đến các vật thể trong ảnh đường phố."
