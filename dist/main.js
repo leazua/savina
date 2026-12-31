@@ -353,6 +353,47 @@ let fontsReady=false;
 document.fonts.ready.then(()=>{measure();fontsReady=true});
 requestAnimationFrame(loop);
 
+// Start the real heading and nav mark exactly where the loading logo ended.
+// Animate the children so the flight can keep positioning the hero on scroll.
+function revealHero(loader){
+  if(!cover.animate){loader.remove();return}
+  const word=document.createRange();
+  word.selectNodeContents(loader.firstElementChild.lastChild);
+  const nameBox=word.getBoundingClientRect();
+  const markBox=loader.querySelector('svg').getBoundingClientRect();
+  const title=cover.querySelector('h1'), mark=nav.querySelector('.brand svg');
+  const titleBox=title.getBoundingClientRect(), logoBox=mark.getBoundingClientRect();
+  loader.remove();
+  if(!nameBox.width||!titleBox.width||!logoBox.width)return;
+
+  const motions=[];
+  function enter(el,from,duration,delay=0,easing='cubic-bezier(.2,.75,.2,1)'){
+    motions.push(el.animate([from,{transform:'none',opacity:1}],
+      {duration,delay,easing,fill:'backwards'}));
+  }
+  function moveFrom(el,box,target){
+    const x=box.left-target.left+(box.width-target.width)/2;
+    const y=box.top-target.top+(box.height-target.height)/2;
+    enter(el,{transform:`translate(${x}px,${y}px) scale(${box.width/target.width})`},
+      850,0,'cubic-bezier(.65,0,.15,1)');
+  }
+  moveFrom(title,nameBox,titleBox);
+  moveFrom(mark,markBox,logoBox);
+  enter($('#visuals'),{opacity:0,transform:'scale(1.09)'},1050,0,'cubic-bezier(.35,.1,.18,1)');
+  enter(nav.querySelector('.nav-corner'),{opacity:0,transform:'translateY(-10px)'},450,390);
+  // In portrait the expanding title crosses the tagline on its way down.
+  enter(cover.querySelector('.intro'),{opacity:0,transform:'translateY(-10px)'},410,590);
+  enter(cover.querySelector('.meta'),{opacity:0,transform:'translateY(12px)'},420,630);
+
+  const controller=new AbortController();
+  const finish=()=>motions.forEach(motion=>motion.finish());
+  for(const event of ['scroll','pointerdown','keydown','resize','pagehide']){
+    addEventListener(event,finish,{signal:controller.signal,passive:true});
+  }
+  reduceMedia.addEventListener?.('change',finish,{signal:controller.signal});
+  Promise.allSettled(motions.map(motion=>motion.finished)).then(()=>controller.abort());
+}
+
 // Each milestone is tied to actual work. Reveal the full-size frame as
 // soon as fonts, textures and GPU preparation have finished.
 function showProgress(loader){
@@ -370,7 +411,7 @@ function showProgress(loader){
       bar.value=value;
       label.textContent=value+'%';
     }
-    if(value===100)loader.remove();
+    if(value===100)revealHero(loader);
     else requestAnimationFrame(update);
   }
   requestAnimationFrame(update);
