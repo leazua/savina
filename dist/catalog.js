@@ -514,7 +514,17 @@ export const profiles = {
         "period": "07/2025 – Present"
       }
     ],
-    "research": [],
+    "research": [
+      {
+        "name": "JetODE: Efficient Depth Completion via Surface Jet Evolution",
+        "detail": [
+          "Contributed to research on reconstructing depth maps from color images and sparse LiDAR measurements.",
+          "Tham gia nghiên cứu cách tái tạo bản đồ độ sâu từ ảnh màu và dữ liệu LiDAR thưa."
+        ],
+        "period": "",
+        "url": "https://phuoc-os.vercel.app/research/depth-completion"
+      }
+    ],
     "awards": [
       {
         "name": "Sea × OpenAI Regional Codex Hackathon",
@@ -2097,6 +2107,15 @@ export const projects = [
         ],
         "url": "https://phuoc-os.vercel.app/research/depth-completion",
         "image": "phuoc-jetode.webp"
+      },
+      {
+        "member": "phat",
+        "detail": [
+          "Phát worked with Phước on JetODE to estimate the distance to objects in street scenes.",
+          "Phát cùng Phước nghiên cứu cách dùng JetODE để ước tính khoảng cách đến các vật thể trong ảnh đường phố."
+        ],
+        "url": "https://phuoc-os.vercel.app/research/depth-completion",
+        "image": ""
       }
     ]
   }
