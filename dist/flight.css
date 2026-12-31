@@ -9,20 +9,16 @@
 #nav:not(.launch):not(.open)::before{content:'';position:absolute;z-index:-1;inset:0 0 -40%;background:linear-gradient(to bottom,#02040ac7,#02040a75 46%,transparent);pointer-events:none}
 #about{position:absolute;top:var(--about-at,500svh);left:0;width:1px;height:1px}
 #stage{background:#020308}
-/* Keep the text and progress marker on their own layers during camera moves. */
-html:not(.reduced) :is(.hero-title,.meta,.about,.beat.active,#nav .brand span,.flight-path){
+/* Keep the text on its own layers during camera moves. */
+html:not(.reduced) :is(.hero-title,.meta,.about,.beat.active,#nav .brand span){
   will-change:transform,opacity
 }
-/* Paint the first text and marker layers behind the opaque loader. */
-.js:not(.reduced) #prelude:not([hidden]) ~ main :is(.about,.flight-path){
+/* Prepare the About text behind the opaque loader. */
+.js:not(.reduced) #prelude:not([hidden]) ~ main .about{
   visibility:visible!important;opacity:.01!important
 }
 .scene-shade{opacity:var(--shade,0)}
 .hero{--margin:6.3vw;text-align:left;color:#f8fbff;isolation:isolate;z-index:2;pointer-events:none}
-.bracket{display:flex;align-items:center;justify-content:center;gap:.53em;letter-spacing:-.037em;line-height:1.3}
-.bracket::before,.bracket::after{color:#d6d9e2;display:block;font-size:1.015em}
-.bracket::before{content:'{'}
-.bracket::after{content:'}'}
 .hero-title{
   position:absolute;top:50%;left:var(--margin);white-space:nowrap;width:max-content;
   display:flex;align-items:flex-start;flex-direction:column;gap:clamp(12px,1.36vw,28px);
@@ -30,8 +26,8 @@ html:not(.reduced) :is(.hero-title,.meta,.about,.beat.active,#nav .brand span,.f
   transform:translate(calc(-8.3vw * var(--drift,0)),calc(-50% - 14svh * var(--drift,0))) scale(var(--size,1));
   opacity:var(--title,1);
 }
-.hero .intro{display:flex;align-items:center;gap:.86em;font-size:clamp(.93rem,1.2vw,1.45rem);line-height:1.3;font-weight:425;letter-spacing:-.029em;color:#e1f3ff;text-shadow:0 1px 8px #01050b}
-.hero .intro i{display:block;width:33px;height:12px;margin-left:3px;background:repeating-linear-gradient(to right,#89edff 0 3px,transparent 3px 7.5px);transform:skew(-29deg);filter:drop-shadow(0 0 6px #00c8ff77)}
+:is(.hero,.about) .intro{display:flex;align-items:center;gap:.86em;font-size:clamp(.93rem,1.2vw,1.45rem);line-height:1.3;font-weight:425;letter-spacing:-.029em;color:#e1f3ff;text-shadow:0 1px 8px #01050b}
+:is(.hero,.about) .intro i{display:block;width:33px;height:12px;margin-left:3px;background:repeating-linear-gradient(to right,#89edff 0 3px,transparent 3px 7.5px);transform:skew(-29deg);filter:drop-shadow(0 0 6px #00c8ff77)}
 .hero h1{font-size:min(12.1vw,22svh);font-weight:500;letter-spacing:-.064em;line-height:.9;text-indent:-.053em;padding-right:.033em}
 .meta{opacity:var(--hint,1);letter-spacing:-.022em;font-size:clamp(.82rem,1.02vw,1.16rem);position:absolute;bottom:6.6svh;left:var(--margin);right:var(--margin);display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between}
 .meta>span{color:#e0ebfa;text-shadow:0 1px 6px #020612}
@@ -41,47 +37,54 @@ html:not(.reduced) :is(.hero-title,.meta,.about,.beat.active,#nav .brand span,.f
 .meta a path{transition:transform .3s}
 .meta a:hover path{transform:translateY(3px)}
 .meta a::after{display:none}
-.flight-path{position:absolute;right:calc(var(--edge) + 9px);top:19%;height:62%;width:1px;background:linear-gradient(#ffffff42,#ffffff89);pointer-events:none;opacity:var(--rail,1)}
-.flight-path span{position:absolute;top:0;left:-1px;width:3px;height:3px;border-radius:50%;background:white;box-shadow:0 0 5px 1px #ace5ff}
-.flight-path svg{position:absolute;width:18px;top:0;left:.5px;transform:translate3d(-50%,calc(var(--marker,62svh) - 50%),0);will-change:transform;filter:drop-shadow(0 0 2px #0a101a)}
-.plume{animation:burn .23s linear infinite alternate;transform-origin:center 76%}
-@keyframes burn{to{transform:scaleY(.68);opacity:.76}}
-.about{position:absolute;inset:0;display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center;pointer-events:none;opacity:0;visibility:hidden;padding:0 var(--pad) 12svh;color:#fcfcff;background:radial-gradient(ellipse 57% 54% at 50% 48%,#030306be,#03040766 58%,transparent);text-shadow:0 2px 12px #02050a7a}
-.about h2{font-size:clamp(.96rem,1.38vw,1.52rem)}
-.about>p:nth-child(2){font-size:clamp(1.52rem,min(2.31vw,4.45svh),3.15rem);letter-spacing:-.044em;line-height:1.24;font-weight:420;max-width:21.3em;margin:clamp(32px,6svh,89px) auto;text-wrap:balance}
-.figures{display:flex;justify-content:center;margin:0;gap:clamp(32px,4.4vw,122px)}
-.figures div{display:flex;flex-direction:column-reverse;align-items:center;gap:8px}
-.figures dt{text-transform:uppercase;font-size:clamp(.71rem,.95vw,1.16rem);color:#d4d6df;letter-spacing:.012em;text-shadow:0 1px 6px #010305}
-.figures dd{font-size:clamp(1.38rem,1.88vw,2.55rem);font-weight:480;line-height:1.22;letter-spacing:-.04em;margin:0}
+
+.about{
+  --shade-about:radial-gradient(ellipse 69% 47% at 49% 54%,#020611bb,#02050c70 67%,transparent);
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;
+  padding-top:8svh;color:#f7faff;background:var(--shade-about);text-shadow:0 2px 12px #02050a9e
+}
+.about-layout{width:min(79vw,140svh,96rem);display:grid;grid-template-columns:1.12fr 1fr;gap:10%;align-items:center}
+.about-copy{container-type:inline-size}
+.about-mission{margin:clamp(16px,4.5cqw,42px) 0 0;font-size:10.7cqw;font-weight:470;letter-spacing:-.052em;line-height:1.07}
+.about-mission span{display:block}
+.about-mission span:last-child{color:#95eaff}
+html:lang(vi) .about-mission{font-size:9.02cqw;line-height:1.15}
+.about-base{margin-top:4.5cqw;color:#c9d4e0;font-size:clamp(.88rem,3.2cqw,1.42rem);line-height:1.45;letter-spacing:-.02em}
+
+.figures{margin:0;container-type:inline-size;color:#fbfcff;text-shadow:0 1px 8px #010409}
+.figures div{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:18.6cqw}
+.figures dt{display:flex;align-items:center;gap:.95em;font-size:clamp(.77rem,3.65cqw,1.45rem);line-height:1.25;letter-spacing:-.024em;color:#dce6f1}
+.figures dt svg{flex:none;width:1.36em;height:1.36em;fill:none;color:#9eeaff;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.figures dd{font-size:9.3cqw;font-weight:455;line-height:1;letter-spacing:-.056em;margin:0;white-space:nowrap}
+.figures small{font-size:.45em;letter-spacing:-.026em;font-weight:470;color:#c9d7e6}
 
 .orbit-still,.reduced .about{--frame:url(assets/orbit.webp)}
 .landmark-still{--frame:url(assets/landmark.webp)}
 .planet-still{--frame:url(assets/planet.webp)}
 .desk-still{--frame:url(assets/desk.webp)}
-.reduced .about{position:relative;visibility:visible;opacity:1;height:100svh;background:linear-gradient(#02050b58,#02050b77),var(--frame) center/cover}
+.reduced .about{position:relative;visibility:visible;opacity:1;height:100svh;background:var(--shade-about),var(--frame) center/cover}
 .detail-open.reduced .about{background-image:none}
-.reduced .flight-path{display:none}
 .reduced #about{top:100svh}
 @media(max-aspect-ratio:11/10){
   :root{--edge:5.1vw}
   #nav .brand svg{width:24px;height:22px}
-  .flight-path{display:none}
   .hero{--margin:6vw}
   .hero-title{left:50%;top:69%;gap:1.8svh;align-items:center;transform-origin:center center;
     transform:translate(-50%,calc(-50% + 10svh * var(--drift,0))) scale(var(--size,1))}
   .hero h1{font-size:min(20.8vw,16svh);text-indent:0}
-  .hero .intro{font-size:clamp(.81rem,3.35vw,1.17rem)}
-  .hero .intro i{zoom:.8}
+  :is(.hero,.about) .intro{font-size:clamp(.81rem,3.35vw,1.17rem)}
+  :is(.hero,.about) .intro i{zoom:.8}
   .meta{justify-content:center;bottom:5svh}
   .meta>span{display:none}
   .meta a{font-size:.86rem;gap:10px}
   .meta a svg{width:33px}
-  .about{padding:7svh var(--pad) 4svh;background:linear-gradient(transparent 22%,#01030a54 49%,#01030a83 75%,transparent 93%),radial-gradient(ellipse 94% 46% at 50% 55%,#020309a3,#01000650 74%,transparent)}
-  .about>p:nth-child(2){font-size:clamp(1.29rem,min(5.36vw,3.75svh),2.06rem);line-height:1.21;margin:4.7svh auto}
-  .figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.7svh 6vw}
-  .figures div{gap:5px}
-  .figures dt{font-size:clamp(.648rem,2.53vw,.95rem)}
-  .figures dd{font-size:clamp(1.29rem,5.5vw,1.86rem);line-height:1.18}
+  .about{--shade-about:linear-gradient(transparent 12%,#01030aa1 32%,#01030a85 78%,#01030a30);padding-top:16svh}
+  .about-layout{width:min(87vw,53svh,38rem);grid-template-columns:100%;gap:4.4svh}
+  .figures div{min-height:min(19cqw,8.3svh)}
+  .figures dd{font-size:min(9.5cqw,4.5svh)}
+  .about-mission{font-size:11.35cqw;margin-top:min(4.5cqw,2svh)}
+  .about-base{font-size:max(.8rem,4.08cqw);margin-top:1.75svh}
+  .figures dt{font-size:max(.76rem,4.1cqw)}
   .orbit-still,.reduced .about{--frame:url(assets/orbit-m.webp)}
   .landmark-still{--frame:url(assets/landmark-m.webp)}
   .planet-still{--frame:url(assets/planet-m.webp)}
@@ -89,8 +92,9 @@ html:not(.reduced) :is(.hero-title,.meta,.about,.beat.active,#nav .brand span,.f
 }
 @media(max-height:540px) and (orientation:landscape){
   #nav{height:54px}
-  .about{padding-bottom:0}
-  .about>p:nth-child(2){font-size:5.68svh;margin:4.2svh auto}
+  .about{padding-top:12svh}
+  .about-mission{margin-top:3svh}
+  .about-base,.figures dt{font-size:clamp(.69rem,3svh,.85rem)}
   .meta{bottom:5svh}
   .meta a svg{width:31px}
   .hero .intro{font-size:.88rem}

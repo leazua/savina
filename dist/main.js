@@ -235,7 +235,7 @@ $$('[data-reveal]').forEach(el=>observer.observe(el));
 let lastBeat=-2, lastFrame=-100;
 const progress=(v,a,b)=>range((v-a)/(b-a));
 // The meeting-room camera covers the full gap in the outdoor flight.
-const about=$('.about'),rail=$('.flight-path');
+const about=$('.about');
 const ease=(f,a,b)=>{const r=progress(f,a,b);return r*r*(3-2*r)};
 function flight(f){
   const show=f<.73;
@@ -253,10 +253,6 @@ function flight(f){
   about.style.opacity=alpha;
   about.inert=alpha<.35;
   if(alpha)about.style.transform='scale('+(1-.063*(1-ease(f,4.22,4.8))+.121*ease(f,5.42,6))+')';
-  stage.style.setProperty('--rail',ease(f,4.,4.6)*(1-ease(f,6,6.63)));
-  const remaining=1-range(f/7);
-  stage.style.setProperty('--voyage',100*remaining+'%');
-  rail.style.setProperty('--marker',remaining*state.height*.62+'px');
   stage.style.setProperty('--shade',ease(f,7.51,8.95));
 }
 // Give the glass and the close-up room their own space on the scroll path.
