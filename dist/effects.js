@@ -87,7 +87,9 @@ export function createEffects(s){
     booting=true;
     try {
       const module=await import('./space.js');
-      canvas.addEventListener('webglcontextlost',()=>{space=null;failed=true;canvas.style.opacity=0;});
+      canvas.addEventListener('webglcontextlost',()=>{
+        space=null;failed=true;canvas.style.opacity=0;still.style.opacity='1';
+      });
       space=module.createSpace(canvas);
       space.resize(s.width,s.height);
     }catch(e){failed=true;space=null; console.info('Using the 2D motion layer.',e.message)}

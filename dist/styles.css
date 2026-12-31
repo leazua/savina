@@ -13,7 +13,7 @@ button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offs
 .skip{position:fixed;z-index:200;left:var(--edge);top:-100px;background:white;color:var(--ink);padding:14px}
 .skip:focus{top:12px}
 #prelude:not([hidden]){
-  position:fixed;inset:0;z-index:500;pointer-events:none;background:#04070e;color:#f5f8ff;
+  position:fixed;inset:0;z-index:500;touch-action:pinch-zoom;background:#04070e;color:#f5f8ff;
   display:grid;place-content:center;justify-items:center;grid-template-columns:max-content;
 }
 #prelude>div{

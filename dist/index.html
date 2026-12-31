@@ -35,17 +35,20 @@
       if(!reduce&&!detail&&(!location.hash||location.hash==='#home')){
         const pre=document.createElement('link');
         pre.rel='modulepreload';
+        pre.fetchPriority='high';
         pre.href='space.js';
+        // Let the renderer use the connection first. Fetch the maps during
+        // GPU preparation, using the same CORS mode as Three's TextureLoader.
+        pre.addEventListener('load',()=>{
+          for(const layer of ['atlas','vietnam','clouds']){
+            const tile=document.createElement('link');
+            tile.rel='preload';tile.as='image';tile.fetchPriority='low';
+            tile.crossOrigin='anonymous';
+            tile.href='/assets/earth-'+layer+'.webp';
+            document.head.append(tile);
+          }
+        },{once:true});
         document.head.append(pre);
-        // Match TextureLoader's CORS mode and overlap network time with shader
-        // compilation. Reserve bandwidth for the opening bundle and typeface.
-        for(const layer of ['atlas','vietnam','clouds']){
-          const tile=document.createElement('link');
-          tile.rel='preload';tile.as='image';tile.fetchPriority='low';
-          tile.crossOrigin='anonymous';
-          tile.href='/assets/earth-'+layer+'.webp';
-          document.head.append(tile);
-        }
       }
     }
   </script>
@@ -74,11 +77,14 @@
       } else {
         if (root.lang === 'vi') loader.querySelector('progress').setAttribute('aria-label', 'Đang tải SAVINA');
         loader.hidden = false;
-        // If startup stalls or fails, leave the static page accessible.
+        // Leave the static page accessible on script failure or keyboard navigation.
         const dismiss = () => loader.remove();
         document.querySelector('script[type="module"]').addEventListener('error', dismiss, {once:true});
+        window.addEventListener('error', dismiss, {once:true});
         document.addEventListener('focusin', dismiss, {once:true});
-        setTimeout(dismiss, 6000);
+        loader.addEventListener('wheel', event => {
+          if (!event.ctrlKey && !event.metaKey) event.preventDefault();
+        }, {passive:false});
       }
     }
   </script>

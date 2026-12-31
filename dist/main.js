@@ -353,8 +353,8 @@ let fontsReady=false;
 document.fonts.ready.then(()=>{measure();fontsReady=true});
 requestAnimationFrame(loop);
 
-// Texture fetches and unrelated images can finish independently. Retain
-// the GPU preparation gate so slow compiles never block a visible frame.
+// Each milestone is tied to actual work. Reveal the full-size frame as
+// soon as fonts, textures and GPU preparation have finished.
 function showProgress(loader){
   if(!loader)return;
   const bar=loader.querySelector('progress'), label=loader.querySelector('span');
@@ -370,7 +370,7 @@ function showProgress(loader){
       bar.value=value;
       label.textContent=value+'%';
     }
-    if(value===100)requestAnimationFrame(()=>loader.remove());
+    if(value===100)loader.remove();
     else requestAnimationFrame(update);
   }
   requestAnimationFrame(update);

@@ -52,13 +52,16 @@ export function createSpace(canvas) {
   }
   // Prepare GPU resources in travel order. The loading screen can absorb
   // expensive constructors that would otherwise stall the visible animation.
+  // Reserve one solar pass for the textures. The other scenes can prepare
+  // while the network is busy without adding new jobs to the progress bar.
+  const earthPass=[-1,5.08];
   const queue=[
-    [-1,1.82],[-1,2.42],[-1,2.93],[-1,3.38],[-1,4.22],[-1,5.08],
+    [-1,1.82],[-1,2.42],[-1,2.93],[-1,3.38],[-1,4.22],
     [5,.295],[-1,7.08],[0,.13],[0,.0,1],[0,.415],[0,.84],[-2,0],
-    [1,.16],[1,.87],[2,.43],[3,.2],[3,.6],[4,.4]
+    [1,.16],[1,.87],[2,.43],[3,.2],[3,.6],[4,.4],earthPass
   ];
   const shots=queue.length;
-  let working=false,pending=null,due=0,earthPending=false;
+  let working=false,pending=null,due=0,complete=false;
   const remaining=()=>queue.length+Number(working||!!pending);
   function prepare(s,t){
     if(working)return;
@@ -72,16 +75,11 @@ export function createSpace(canvas) {
       finally{renderer.autoClear=true;renderer.setScissorTest(false)}
       if(!document.getElementById('prelude'))return;
     }
-    // If the first solar pass ran before its textures arrived, stage the
-    // uploads once before the visitor reaches the planet.
-    if(earthPending&&universe.texturesSettled){
-      earthPending=false;
-      if(s.approach*9<2.93)queue.unshift([-1,2.93]);
-    }
     if(!queue.length)return;
     // Construction, shader compilation and upload get separate slices.
     // Keep the original deadline when idle time is scarce during long scrolls.
     const shot=queue[0];
+    if(shot===earthPass&&universe&&!universe.texturesSettled)return;
     working=true;
     due||=performance.now()+160;
     const job=async deadline=>{
@@ -98,20 +96,15 @@ export function createSpace(canvas) {
         queue.shift();
         if(active)return;
         if(id===-2){pending=()=>renderer.render(transition,camera);return}
-        const ratio=aspect;
         if(id===-1){
-          if(universe&&s.approach*9<p)pending=()=>{
-            if(ratio!==aspect)return;
-            universe(p,t,ratio,0,0,()=>{});
-            if(p>=2.93)earthPending=!universe.texturesSettled;
-          };
+          if(universe&&s.approach*9<p)pending=()=>universe(p,t,aspect,0,0,()=>{});
           return;
         }
-        const args=[p,id===3&&p>.3?7:12,ratio,0,0,focus];
+        const args=[p,id===3&&p>.3?7:12,aspect,0,0,focus];
         if(id===0&&focus===1)args.push(null,42,.44);
         const draw=paint[id];
         await draw.compile(args);
-        pending=()=>{if(ratio===aspect)draw(...args)};
+        pending=()=>{args[2]=aspect;draw(...args)};
       }catch(err){
         if(queue[0]===shot)queue.shift();
         console.warn('Scene preparation skipped',err);
@@ -126,7 +119,7 @@ export function createSpace(canvas) {
   }
   return {
     get progress(){
-      return Math.max(0,1-remaining()/shots);
+      return complete?1:Math.max(0,(shots-remaining())/(shots+1));
     },
     resize(w,h){
       if(!w||!h)return;
@@ -156,6 +149,8 @@ export function createSpace(canvas) {
         if(flight<7.275){
           universe??=createUniverse(renderer);
           universe(flight,t,aspect,x,y,city);
+          // Only a real, full-size opening frame can complete startup.
+          if(!remaining())complete=true;
         }else city();
         return;
       }

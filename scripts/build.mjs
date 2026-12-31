@@ -67,7 +67,8 @@ const base=template.replace(styleLinks,'').replace('href="favicon.svg?mono"','hr
   .replace("pre.href='space.js'",`pre.href='${entry('space.js')}'`)
   .replace("tile.href='/assets/","tile.href='"+prefix)
   .replace('src="main.js"',`src="${entry('main.js')}"`)
-  .replace('  <script>',`  <link rel="stylesheet" href="${styleUrl}">\n  <script>`);
+  // The inline renderer hint must run before the blocking stylesheet.
+  .replace('  <script type="module"',`  <link rel="stylesheet" href="${styleUrl}">\n  <script type="module"`);
 
 // Serve the translated text even before the first script runs. Preserve both
 // values for in-page language changes, including quotes and HTML entities.
