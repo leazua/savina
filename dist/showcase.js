@@ -24,7 +24,7 @@ const icon = kind => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" st
 const isSlides = type => ['deck','meeting','technical','pptx'].includes(type);
 const external = (url,content,cls) => `<a class="${cls}" href="${url}" target="_blank" rel="noopener noreferrer">${content}</a>`;
 const drive = (id,mode='view') => `https://drive.google.com/file/d/${id}/${mode}`;
-const videoSource = src => src.startsWith('https://') ? src : 'assets/demos/'+src;
+const videoSource = src => src.startsWith('https://') ? src : '/assets/demos/'+src;
 
 // Each article is rendered from a single project record in the active language.
 export function showcasePage(p, {loc,t,esc,projectImage,archiveImage,figure,brackets,awardMark,wins}) {
@@ -41,15 +41,15 @@ export function showcasePage(p, {loc,t,esc,projectImage,archiveImage,figure,brac
       ? t('Slides coming soon.','Slide sẽ được cập nhật sau.')
       : t('Demo video and slides coming soon.','Video demo và slide sẽ được cập nhật sau.');
   const links=item.links.map(([type,url])=>external(esc(url), icon(isSlides(type)?'deck':type)+loc(type==='site'&&item.links.length===1?['View project','Xem dự án']:actions[type]),'case-resource')).join('');
-  const poster=v=>`<button class="demo-poster" type="button" aria-label="${t('Watch demo','Xem demo')} · ${name}${v.label?' · '+loc(v.label):''}">
-      <img src="${media(v.poster)}" alt="" decoding="async">
+  const poster=(v,index)=>`<button class="demo-poster" type="button" aria-label="${t('Watch demo','Xem demo')} · ${name}${v.label?' · '+loc(v.label):''}">
+      <img src="${media(v.poster)}" alt="" decoding="async" ${index?'loading="lazy"':'fetchpriority="high"'}>
       <span class="demo-caption"><span class="demo-play">${icon('play')}</span>${t('Watch demo','Xem demo')}
         <span class="demo-length">${v.duration||'Google Drive'}</span>
       </span></button>`;
   function preview(){
     const clips=item.videos;
     if(clips) return `<div class="demo-wrap">
-      <div class="case-stage">${clips.map((clip,i)=>`<div class="demo-clip" data-clip="${i}" ${i?'hidden':''}>${poster(clip)}</div>`).join('')}${brackets}</div>
+      <div class="case-stage">${clips.map((clip,i)=>`<div class="demo-clip" data-clip="${i}" ${i?'hidden':''}>${poster(clip,i)}</div>`).join('')}${brackets}</div>
       ${clips.length>1?`<div class="demo-options" role="group" aria-label="${t('Choose demo','Chọn video')}">
         ${clips.map((clip,i)=>`<button type="button" data-select-clip="${i}" aria-pressed="${i===0}">${loc(clip.label)}</button>`).join('')}
       </div>`:''}

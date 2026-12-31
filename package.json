@@ -1,0 +1,14 @@
+{
+  "name": "savina",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node preview.cjs",
+    "test": "node scripts/check.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": {
+    "esbuild-wasm": "0.25.12"
+  }
+}

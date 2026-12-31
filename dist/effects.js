@@ -82,7 +82,7 @@ function stillFrame({chapter,approach,leaveRoom,progress}){
 export function createEffects(s){
   const trail=footerGrid();
   const canvas=$('#world'),still=$('#still');
-  let space,failed=false,booting=false;
+  let space,failed=false,booting=false,rendered=false;
   async function prepare(){
     booting=true;
     try {
@@ -92,11 +92,16 @@ export function createEffects(s){
       space.resize(s.width,s.height);
     }catch(e){failed=true;space=null; console.info('Using the 2D motion layer.',e.message)}
   }
+  // Start the module request during page setup, before the first animation tick.
+  // Direct links and reduced motion keep their existing on-demand behaviour.
+  if(!s.reduced&&!document.documentElement.classList.contains('detail-open')&&(!location.hash||location.hash==='#home'))prepare();
   function resize(){
     space?.resize(s.width,s.height);
   }
   return {resize,
-    get prepared(){return failed||s.reduced?1:space?.prepared??0},
+    get initialized(){return !!space||failed||s.reduced},
+    get progress(){return failed||s.reduced?1:space?.progress??0},
+    get ready(){return rendered||failed||s.reduced},
     frame(t){
     if(s.light>0&&!s.reduced&&!booting)prepare();
     if(!s.reduced&&s.light>0){
@@ -106,6 +111,7 @@ export function createEffects(s){
           space.render(s,t);
           canvas.style.opacity=s.intensity;
           still.style.opacity='0';
+          rendered=true;
         }catch(err){
           console.warn('Rendering stopped',err);
           space=null;failed=true;canvas.style.opacity=0;

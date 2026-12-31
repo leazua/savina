@@ -28,25 +28,28 @@ Each link opens a case study with **Problem**, **Solution**, **Tech** and **Impa
 
 | Project | What it does |
 | :--- | :--- |
-| [**Estagent**](https://savina-ai.vercel.app/#project/estagent) | Follow a floor plan through linked room panoramas and ask a guide about the layout. |
-| [**Sundew**](https://savina-ai.vercel.app/#project/sundew) | Trace a payment request back to the original exchange in a suspected scam call. |
-| [**MeetMate**](https://savina-ai.vercel.app/#project/meetmate) | Separate suggestions from commitments before sending the meeting notes. |
-| [**PILLARS**](https://savina-ai.vercel.app/#project/pillars) | Review wristband alerts for possible falls or freezing of gait in people with Parkinson’s. |
-| [**SAVINA**](https://savina-ai.vercel.app/#project/savina) | Match food donations to household needs and dispatch perishable items first. |
-| [**GreenFlow**](https://savina-ai.vercel.app/#project/greenflow) | Test a cooling schedule in a building model before changing occupied rooms. |
-| [**MINUTE**](https://savina-ai.vercel.app/#project/minute) | Jump from an answer to the exact moment in a recorded lesson or meeting. |
-| [**ATOMS**](https://savina-ai.vercel.app/#project/atoms) | Build a banking workflow from a screen recording and choose where a person approves it. |
-| [**S.C.E.N.T.**](https://savina-ai.vercel.app/#project/scent) | Find a fragrance by describing a scent, then try the suggested bottles at a smart shelf. |
-| [**Software Factory**](https://savina-ai.vercel.app/#project/software-factory) | Follow a feature request from prototype to GitHub issues, tested code and staging. |
+| [**Estagent**](https://savina-ai.vercel.app/projects/estagent) | Follow a floor plan through linked room panoramas and ask a guide about the layout. |
+| [**Sundew**](https://savina-ai.vercel.app/projects/sundew) | Trace a payment request back to the original exchange in a suspected scam call. |
+| [**MeetMate**](https://savina-ai.vercel.app/projects/meetmate) | Separate suggestions from commitments before sending the meeting notes. |
+| [**PILLARS**](https://savina-ai.vercel.app/projects/pillars) | Review wristband alerts for possible falls or freezing of gait in people with Parkinson’s. |
+| [**SAVINA**](https://savina-ai.vercel.app/projects/savina) | Match food donations to household needs and dispatch perishable items first. |
+| [**GreenFlow**](https://savina-ai.vercel.app/projects/greenflow) | Test a cooling schedule in a building model before changing occupied rooms. |
+| [**MINUTE**](https://savina-ai.vercel.app/projects/minute) | Jump from an answer to the exact moment in a recorded lesson or meeting. |
+| [**ATOMS**](https://savina-ai.vercel.app/projects/atoms) | Build a banking workflow from a screen recording and choose where a person approves it. |
+| [**S.C.E.N.T.**](https://savina-ai.vercel.app/projects/scent) | Find a fragrance by describing a scent, then try the suggested bottles at a smart shelf. |
+| [**Software Factory**](https://savina-ai.vercel.app/projects/software-factory) | Follow a feature request from prototype to GitHub issues, tested code and staging. |
 
 ## Run locally
 
-With Git and Node.js installed, run the following in a terminal.
+Use Node.js 22 or newer and pnpm.
 
 ```sh
 git clone https://github.com/leazua/savina.git
 cd savina
-node preview.cjs
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+pnpm start
 ```
 
 Open [localhost on port 4196](http://127.0.0.1:4196/). The preview server uses Node’s built-in modules. Three.js and Inter ship with the site. External demos and slide decks need an internet connection.
@@ -60,6 +63,6 @@ Open [localhost on port 4196](http://127.0.0.1:4196/). The preview server uses N
 | Team profiles, awards and project cards | [people.js](./dist/people.js) · [catalog.js](./dist/catalog.js) · [gallery.js](./dist/gallery.js) |
 | Flight timing and scroll feel | [pace.js](./dist/pace.js) · [journey.js](./dist/journey.js) · [scroll.js](./dist/scroll.js) |
 
-Vercel publishes [`dist/`](./dist/) from `main` with [this configuration](./vercel.json). The files in that directory are the editable site source.
+Edit the [source files](./dist/) and rebuild to preview changes. Each push to `main` triggers a [Vercel build](./vercel.json). The [build script](./scripts/build.mjs) bundles the application and the WebGL renderer separately, copies original assets unchanged and generates 34 static pages in `public/`. English and Vietnamese case studies have distinct URLs, [sharing metadata](./scripts/seo.mjs) and [sitemap entries](https://savina-ai.vercel.app/sitemap.xml).
 
 [Scene guide](./docs/guide.md) · [Asset credits and licenses](./docs/guide.md#scene-credits-and-licenses) · [How the team totals are counted](./docs/guide.md#how-the-team-totals-are-counted)

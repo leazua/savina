@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md) · [Open the site](https://savina-ai.vercel.app/)
 
-File paths in this guide start at the repository root. The public site serves only `dist/`. The local preview uses the same directory.
+File paths in this guide start at the repository root. Edit `dist/` and run `pnpm build`. Both Vercel and the local preview serve `public/`. Only content-versioned URLs under `/static/` use the long-lived cache.
 
 ## Content and scene map
 
@@ -10,7 +10,7 @@ File paths in this guide start at the repository root. The public site serves on
 
 - The opening text, section headings, navigation and contact links are in `dist/index.html`. English is the default. Vietnamese strings are in the corresponding `data-vi` attributes.
 - Edit the capabilities, team identities and roles in `dist/people.js`. Edit the bilingual profile records, projects, awards and affiliations in `dist/catalog.js`. The profile tabs, galleries, logo tracks and project grid are in `dist/gallery.js` and `dist/gallery.css`. The interactive capability diagrams are in `dist/demos.js`.
-- Open `#software` for the animated laptop, `#backgrounds` for affiliations, `#projects` for the showcase or `#team` for the team. Member and project pages have direct links such as `#profile/quan` and `#project/minute`. The showcase opens with six products and expands to ten. Six more studies have full case pages accessible from the relevant profiles.
+- Open `#software` for the animated laptop, `#backgrounds` for affiliations, `#projects` for the showcase or `#team` for the team. Member and project pages have direct links such as `/#profile/quan` and `/projects/minute`. The showcase opens with six products and expands to ten. Six more studies have full case pages accessible from the relevant profiles.
 - Open `#capabilities` to test the four expandable topics. Arrow keys move between headings. The Back link and Escape return from a project to the originating profile tab or project list.
 - Common buttons, menu transitions, tab indicators and responsive tap targets are styled in `dist/controls.css`. The directional arrow symbol is in `dist/index.html`.
 - The opening and six capability scenes share the camera path in `dist/pace.js`. The cockpit and the approach to Earth each use 32% more scroll distance. `dist/scroll.js` forwards wheel input to `dist/journey.js`, which eases from flight to reading speed as the last scene leaves the screen. Reversing in the reading sections cancels the remaining glide. Touch, keyboard, zoom and reduced motion use native browser scrolling.

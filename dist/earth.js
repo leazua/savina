@@ -144,9 +144,9 @@ export function buildEarth(){
     return {value:tex};
   }
   const uniforms={
-    atlas:raster('assets/earth-atlas.webp'),
-    region:raster('assets/earth-vietnam.webp',false),
-    cover:raster('assets/earth-clouds.webp'),
+    atlas:raster('/assets/earth-atlas.webp'),
+    region:raster('/assets/earth-vietnam.webp',false),
+    cover:raster('/assets/earth-clouds.webp'),
     clock:{value:0}
   };
   uniforms.cover.value.wrapT=T.RepeatWrapping;

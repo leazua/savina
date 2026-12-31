@@ -8,7 +8,6 @@
   <title>SAVINA — AI Software Team</title>
   <link rel="icon" href="favicon.svg?mono" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
-  <link rel="modulepreload" href="vendor/three.module.min.js">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="demos.css">
   <link rel="stylesheet" href="night.css">
@@ -16,7 +15,40 @@
   <link rel="stylesheet" href="gallery.css">
   <link rel="stylesheet" href="controls.css">
   <link rel="stylesheet" href="showcase.css">
-  <script>document.documentElement.classList.add('js'); try{if(localStorage.getItem('savina-language')==='vi')document.documentElement.lang='vi'}catch{}</script>
+  <script>
+    {
+      const root=document.documentElement;
+      root.classList.add('js');
+      if('IntersectionObserver' in window)root.classList.add('lazy-posters');
+      let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try{
+        if(location.pathname==='/'&&localStorage.getItem('savina-language')==='vi'){
+          root.lang='vi';
+          history.replaceState(history.state,'','/vi/'+location.search+location.hash);
+        }
+        const motion=localStorage.getItem('savina-motion');
+        if(motion)reduce=motion==='reduce';
+      }catch{}
+      const detail=/^#(project|profile)\//.test(location.hash)||location.pathname.includes('/projects/');
+      root.classList.toggle('reduced',reduce);
+      root.classList.toggle('detail-open',detail);
+      if(!reduce&&!detail&&(!location.hash||location.hash==='#home')){
+        const pre=document.createElement('link');
+        pre.rel='modulepreload';
+        pre.href='space.js';
+        document.head.append(pre);
+        // Match TextureLoader's CORS mode and overlap network time with shader
+        // compilation. Reserve bandwidth for the opening bundle and typeface.
+        for(const layer of ['atlas','vietnam','clouds']){
+          const tile=document.createElement('link');
+          tile.rel='preload';tile.as='image';tile.fetchPriority='low';
+          tile.crossOrigin='anonymous';
+          tile.href='/assets/earth-'+layer+'.webp';
+          document.head.append(tile);
+        }
+      }
+    }
+  </script>
   <script type="module" src="main.js"></script>
 </head>
 <body>
@@ -37,13 +69,7 @@
     {
       const loader = document.getElementById('prelude');
       const root = document.documentElement;
-      let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      try {
-        const motion = localStorage.getItem('savina-motion');
-        if (motion) reduce = motion === 'reduce';
-      } catch {}
-      root.classList.toggle('reduced', reduce);
-      if (reduce || (location.hash && location.hash !== '#home')) {
+      if (root.classList.contains('reduced') || root.classList.contains('detail-open') || (location.hash && location.hash !== '#home')) {
         loader.remove();
       } else {
         if (root.lang === 'vi') loader.querySelector('progress').setAttribute('aria-label', 'Đang tải SAVINA');

@@ -317,3 +317,4 @@ html.detail-open{overflow:hidden}
   .profile-data .work-grid{grid-template-columns:1fr}
   .profile-data .work-owners{display:flex}
 }
+#detail-view{overflow-x:hidden}

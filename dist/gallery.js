@@ -1,6 +1,7 @@
 import { showcasePage, connectShowcase } from './showcase.js';
 import { team } from './people.js';
 import { profiles, projects, schools, companies, wins } from './catalog.js';
+import { currentRoute, pageUrl, syncHead } from './routes.js';
 
 const $ = selector => document.querySelector(selector);
 const view = $('#detail-view');
@@ -36,8 +37,8 @@ const arrow = '<svg class="diagonal" viewBox="0 0 16 16" fill="none" stroke="cur
 const direction = side=>`<svg class="arr ${side}" aria-hidden="true"><use href="#arrow"/></svg>`;
 const brackets = '<i class="scan-edges" aria-hidden="true"></i>';
 const esc = val=>String(val??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-function portrait(id){return 'assets/'+id+'.webp'}
-function projectImage(name){return 'assets/projects/'+name}
+function portrait(id){return '/assets/'+id+'.webp'}
+function projectImage(name){return '/assets/projects/'+name}
 function face(id) {
   return `<span class="face" data-face="${id}"><img src="${portrait(id)}" loading="lazy" decoding="async" alt=""></span>`;
 }
@@ -99,7 +100,7 @@ function roster(){
   });
 }
 // Projects without a public cover receive an original vector study of the method.
-function archiveImage(name){return 'assets/'+name}
+function archiveImage(name){return '/assets/'+name}
 function figure(p,cover=false){
   const photo=cover&&(p.placement?.photo||(['pillars','scent'].includes(p.id)&&wins.find(w=>w.projects.includes(p.id))?.photo));
   if(photo)return '<img loading="lazy" decoding="async" src="'+archiveImage(photo)+'" alt="">';
@@ -158,7 +159,7 @@ function resultBadge(result){
 function tile(p){
   const award=p.placement||wins.find(win=>win.projects.includes(p.id));
   const badge=award?resultBadge(shortAwards[p.id]||award.result):'';
-  return `<a class="work" href="#project/${p.id}">
+  return `<a class="work" data-route="#project/${p.id}" href="${pageUrl('#project/'+p.id,lang)}">
      <span class="work-art">${figure(p,true)}${brackets}</span>
      <span class="work-line"><span class="work-name">${loc(p.name)}</span>${arrow}</span>
      <span class="work-caption">${loc(category[p.category])}${p.year?' · '+esc(p.year):''}<span class="work-owners" aria-hidden="true">${p.parts.map(c=>face(c.member)).join('')}</span></span>${badge}
@@ -331,12 +332,11 @@ function projectPage(p){
   </article>`;
 }
 
-const matchDetail=()=>location.hash.match(/^#(project|profile)\/([a-z0-9-]+)$/);
-const title=()=>t('SAVINA — AI Software Team','SAVINA — Đội ngũ phần mềm AI');
+const matchDetail=()=>currentRoute().match(/^#(project|profile)\/([a-z0-9-]+)$/);
 let pageMotion=null,shown='',depth=0;
 function focusPrevious(scope,href){
   if(!/^#(profile|project)\/[a-z0-9-]+$/.test(href))return;
-  const link=scope.querySelector('a[href="'+href+'"]:not([tabindex="-1"])');
+  const link=scope.querySelector('a[data-route="'+href+'"],a[href="'+href+'"]:not([tabindex="-1"])');
   link?.focus({preventScroll:true});
 }
 export function closePage(){
@@ -346,7 +346,7 @@ export function closePage(){
   root.classList.remove('detail-open');
   $('#nav .crumb')?.remove();
   $('main').inert=$('#contact').inert=false;
-  document.title=title();
+  syncHead('',lang);
   const finish=()=>{view.replaceChildren();view.hidden=true;view.inert=false;pageMotion=null};
   if(reduce()||!view.animate){finish();return}
   pageMotion=view.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'0 14px'}],
@@ -361,9 +361,11 @@ function visit(refresh=false,historyMove=false){
   const match=matchDetail();
   const profile=match?.[1]==='profile', id=match?.[2];
   const item=match&&(profile?team.some(p=>p.id===id)&&members[id]:workLink(id));
-  depth=nextDepth;shown=item?location.hash:'';
+  depth=nextDepth;shown=item?currentRoute():'';
+  syncHead(shown,lang);
   if(!item){
     closePage();
+    root.classList.remove('detail-open');
     if(returning)focusPrevious($('main'),previous);
     return;
   }
@@ -378,15 +380,26 @@ function visit(refresh=false,historyMove=false){
   pageMotion?.cancel();pageMotion=null;
   view.hidden=false;view.inert=false;
   view.classList.toggle('show-person',profile);
-  document.title=item.name+' — SAVINA';
+  if(profile||(!featured.includes(item)&&item.category!=='Research')){
+    document.title=(Array.isArray(item.name)?item.name[lang]:item.name)+' — SAVINA';
+  }
   const back=$('#nav .crumb')||document.createElement('a');
   back.className='crumb action';
-  back.href=dest;
+  back.dataset.route=dest;
+  back.href=pageUrl(dest,lang);
   back.setAttribute('aria-label',t('Back to ','Quay lại ')+label);
   back.innerHTML=`${direction('left')}
     <span>${label}</span><small>${t('Back','Quay lại')}</small>`;
   if(!back.isConnected)$('#nav .brand').after(back);
-  view.innerHTML=`<div class="page-body">${profile?profilePage(item):projectPage(item)}</div>`;
+  // Attach controls to the server-rendered article without recreating its
+  // images, losing keyboard focus or restarting a pending image download.
+  if(!profile&&view.dataset.rendered===id+':'+lang){
+    const end=view.querySelector('.case-end a');
+    if(end)end.dataset.route='#projects';
+  }else{
+    view.innerHTML=`<div class="page-body">${profile?profilePage(item):projectPage(item)}</div>`;
+  }
+  delete view.dataset.rendered;
   if(!profile)connectShowcase(view);
   view.focus({preventScroll:true});
   if(profile)connectProfile(oldScroll);
@@ -401,6 +414,26 @@ export function populate(locale){
   lang=locale;
   backgrounds();roster();showcase();
   visit(true);
+}
+function returnToDetail(link){
+  const target=link.href,source=location.href;
+  const {parent}=history.state;
+  const restore=()=>{
+    if(location.href!==source||!link.isConnected||link.href!==target)return;
+    // Tabs restored without a history stack still know which detail to show.
+    const fallback=shown.startsWith('#project/')?{panel:'work'}:{};
+    history.replaceState(parent??fallback,'',target);
+    visit(false,true);
+  };
+  const nav=window.navigation;
+  const previous=nav?.currentEntry&&nav.entries()[nav.currentEntry.index-1];
+  if(previous?.url===target){
+    // Target the page itself, skipping history added by embedded players.
+    nav.traverseTo(previous.key).committed.catch(restore);
+  }else if(!nav&&history.length>1){
+    history.back();
+    setTimeout(restore,350);
+  }else restore();
 }
 export function connectPages(navigate,stop){
   let stamp=0;
@@ -418,24 +451,30 @@ export function connectPages(navigate,stop){
   addEventListener('popstate',onHistory);
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
-    const link=e.target.closest('a[href^="#"]');
+    const link=e.target.closest('a[data-route],a[href^="#"]');
     if(!link)return;
-    const dest=link.getAttribute('href');
+    const dest=link.dataset.route||link.getAttribute('href');
     if(!dest.match(/^#(project|profile)\//)&&!view.contains(link)&&!link.matches('.crumb'))return;
     e.preventDefault();
     stop();
-    // A restored tab can retain the project origin without a usable back entry.
-    // Route All projects directly, just like the link at the end of the case.
-    if(dest!=='#projects'&&link.matches('.crumb')&&history.state?.origin===dest){
-      history.back();return;
-    }
+    // Section links always have an explicit destination.
     if(!dest.includes('/')){navigate(dest);return}
-    if(dest===location.hash)return;
-    const origin=view.hidden||view.inert?(link.closest('#team')?'#team':'#projects'):location.hash;
+    if(link.matches('.crumb')&&history.state?.origin===dest){
+      returnToDetail(link);return;
+    }
+    if(dest===currentRoute())return;
+    const origin=view.hidden||view.inert?(link.closest('#team')?'#team':'#projects'):currentRoute();
     // Manual scrolling can leave a different section in the URL. Return to
     // the exact card and filter state the visitor actually opened.
-    history.replaceState({...history.state,pageTop:view.scrollTop},'',origin);
-    history.pushState({origin,depth:(history.state?.depth||0)+1},'',dest);
+    const state={...history.state,pageTop:view.scrollTop};
+    history.replaceState(state,'',pageUrl(origin,lang));
+    const next={origin,depth:(state.depth||0)+1};
+    // Save one level only so successive profile switches do not copy the whole stack.
+    if(origin.includes('/')){
+      const {origin,panel,pageTop,depth}=state;
+      next.parent={origin,panel,pageTop,depth};
+    }
+    history.pushState(next,'',pageUrl(dest,lang));
     visit();
   });
   document.addEventListener('keydown',e=>{

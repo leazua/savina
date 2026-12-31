@@ -5,6 +5,7 @@ import { createEffects } from './effects.js';
 import { flightPosition, setTravel, travelSpeed, marks, lastFrame as pathEnd } from './pace.js';
 import { glide } from './journey.js';
 import { wheelMotion } from './scroll.js';
+import { pageUrl, currentRoute } from './routes.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -88,7 +89,6 @@ function prepLanguage(){
   });
   toggle.firstElementChild.textContent=menu?(lang?'Đóng':'Close'):'Menu';
   outline(lang,n=>{state.skill=n;demo(n,lang);dirty=true});
-  document.title=lang?'SAVINA — Đội ngũ phần mềm AI':'SAVINA — AI Software Team';
   populate(lang);
   updateMotion();
   measure();
@@ -160,6 +160,9 @@ document.addEventListener('keydown',e=>{
 $$('.lang').forEach(btn=>btn.onclick=()=>{
   lang=1-lang;
   try{localStorage.setItem('savina-language',lang?'vi':'en')}catch{}
+  const next=new URL(pageUrl(currentRoute(),lang),location.origin);
+  next.search=location.search;
+  history.replaceState(history.state,'',next);
   prepLanguage();
   showMenu(false);
 });
@@ -192,14 +195,14 @@ function go(to){
     if(t<1)requestAnimationFrame(step);
     else {
       activelyScrolling=false;
-      if(location.hash!==to)history.pushState({},'',to);
+      if(currentRoute()!==to)history.pushState({},'',pageUrl(to,lang));
       dest.tabIndex=-1;
       dest.focus({preventScroll:true});
     }
   }
   requestAnimationFrame(step);
 }
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+$$('a[href^="#"]').filter(a=>!a.closest('#detail-view')).forEach(a=>a.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();go(a.getAttribute('href'));
 }));
@@ -311,6 +314,7 @@ function move(y){
     style.transform='translate3d(0,'+((1-incoming-outgoing)*1.86)+'svh,0)';
   }
 }
+const prelude=$('#prelude');
 function loop(t){
   requestAnimationFrame(loop);
   if(document.hidden)return;
@@ -318,6 +322,7 @@ function loop(t){
   const y=wheel.step(t);
   if(html.classList.contains('detail-open')||(!dirty&&reduced))return;
   const changed=dirty||y!==null;
+  if(!changed&&prelude?.isConnected&&effects.ready&&effects.progress===1)return;
   if(!changed&&t-lastFrame<15)return;
   if(changed)move(y??scrollY);
   effects.frame(t*.001);
@@ -325,14 +330,29 @@ function loop(t){
   dirty=false;
 }
 connectPages(go,()=>{stopTravel();showMenu(false);dirty=true});
+// The reduced-motion version has seven large posters below the opening.
+// Start each original-resolution image roughly one viewport before it enters.
+if('IntersectionObserver' in window){
+  const posters=new IntersectionObserver(entries=>{
+    for(const {isIntersecting,target} of entries)if(isIntersecting){
+      target.classList.add('nearby');posters.unobserve(target);
+    }
+  },{rootMargin:'900px 0px'});
+  const watch=()=>{
+    posters.disconnect();
+    if(reduced)for(const el of beats)posters.observe(el);
+  };
+  new MutationObserver(watch).observe(html,{attributes:true,attributeFilter:['class']});
+  watch();
+}
 prepLanguage();
 new ResizeObserver(measure).observe($('#light'));
 let fontsReady=false;
 document.fonts.ready.then(()=>{measure();fontsReady=true});
 requestAnimationFrame(loop);
 
-// The page load includes the responsive poster. Scene preparation accounts
-// for most of the work. Only advance the readout when a task finishes.
+// Texture fetches and unrelated images can finish independently. Retain
+// the GPU preparation gate so slow compiles never block a visible frame.
 function showProgress(loader){
   if(!loader)return;
   const bar=loader.querySelector('progress'), label=loader.querySelector('span');
@@ -342,7 +362,8 @@ function showProgress(loader){
       loader.remove();
       return;
     }
-    const value=(fontsReady?5:0)+(document.readyState==='complete'?5:0)+Math.floor(90*effects.prepared);
+    const value=Number(fontsReady)*5+Number(effects.initialized)*5+
+      Number(effects.ready)*10+Math.floor(80*effects.progress);
     if(value!==bar.value){
       bar.value=value;
       label.textContent=value+'%';
@@ -352,4 +373,4 @@ function showProgress(loader){
   }
   requestAnimationFrame(update);
 }
-showProgress($('#prelude'));
+showProgress(prelude);

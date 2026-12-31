@@ -107,6 +107,9 @@ button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offs
 
 /* Still frames come from the exact same camera and scene as the live renderer. */
 #still,.reduced .beat::before{background-image:var(--frame,url(assets/hero.webp))}
+.detail-open #still,.detail-open .beat::before,.reduced.lazy-posters .beat:not(.nearby)::before,
+.js:not(.reduced) #prelude:not([hidden]) ~ main #still,
+.js:not(.reduced) #still[style*="opacity: 0"]{background-image:none}
 .reduced .beat::before{content:'';display:block;aspect-ratio:1.6;background-size:cover;background-position:center;margin-bottom:1.6rem}
 #stage .beat p{color:#c7cbd3}
 @media(max-width:990px){
