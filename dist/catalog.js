@@ -154,8 +154,8 @@ export const profiles = {
   "phuoc": {
     "portfolio": "https://phuoc-os.vercel.app/",
     "bio": [
-      "Phước builds full-stack AI applications and compact models for wearable devices. At HCMUT’s MLIoT Lab, he studies how motion sensors detect falls and how cameras and LiDAR recover depth.",
-      "Phước phát triển ứng dụng AI toàn diện và mô hình nhỏ gọn cho thiết bị đeo. Tại MLIoT Lab của ĐH Bách khoa TP.HCM, Phước nghiên cứu cách nhận biết té ngã từ cảm biến chuyển động và ước tính độ sâu từ camera kết hợp LiDAR."
+      "Phước builds full-stack AI applications and compact models for wearable devices. His work spans fall detection research at HCMUT’s MLIoT Lab and motion recognition for PILLARS, which took second place at the FPT IoT Challenge.",
+      "Phước phát triển ứng dụng AI full-stack và các mô hình nhỏ gọn chạy trên thiết bị đeo. Anh nghiên cứu cách phát hiện té ngã tại MLIoT Lab của Trường Đại học Bách khoa TP.HCM và dẫn dắt nhóm phát triển mô hình nhận diện chuyển động cho PILLARS, dự án giành giải Nhì tại FPT IoT Challenge."
     ],
     "skills": [
       "Python",
@@ -297,8 +297,8 @@ export const profiles = {
   "an": {
     "portfolio": "https://github.com/hoaianthai345",
     "bio": [
-      "An builds full-stack AI tools for meetings, research and everyday work. He connects document search and voice interfaces to the systems people use, with permissions and source links built into the workflow.",
-      "An phát triển ứng dụng AI cho các cuộc họp, nghiên cứu và công việc hằng ngày. An tích hợp tìm kiếm tài liệu và tương tác bằng giọng nói vào hệ thống người dùng đang sử dụng, kèm phân quyền và đường dẫn đến nguồn."
+      "An builds full-stack AI applications for healthcare, fraud prevention and workplace collaboration. His work spans prototyping an AI assistant at Vinmec Central Park and deploying Sundew, which won Best Anti-Fraud Solution at the MoMo Tech Contest.",
+      "An phát triển ứng dụng AI full-stack trong lĩnh vực y tế, phòng chống gian lận và hỗ trợ làm việc nhóm. Anh từng xây dựng nguyên mẫu trợ lý AI tại Vinmec Central Park và triển khai Sundew, sản phẩm đoạt giải “Giải pháp chống gian lận xuất sắc nhất” tại MoMo Tech Contest."
     ],
     "skills": [
       "Python",
@@ -465,8 +465,8 @@ export const profiles = {
   "phat": {
     "portfolio": "https://github.com/phatle0106",
     "bio": [
-      "Phát builds computer vision and forecasting systems. He also works on the infrastructure that keeps AI models fast enough to use in production.",
-      "Phát xây dựng hệ thống thị giác máy tính và dự báo. Phát cũng tối ưu hạ tầng để các mô hình AI đáp ứng được tốc độ xử lý khi đưa vào sử dụng."
+      "Phát builds computer vision and demand forecasting systems for manufacturing and retail. His work spans equipment inspection at Intel Products Vietnam and interactive 3D tours for Estagent, which took second place at the OpenAI Codex Hackathon Vietnam.",
+      "Phát xây dựng hệ thống thị giác máy tính và dự báo nhu cầu cho ngành sản xuất và bán lẻ. Anh từng phát triển công cụ kiểm tra thiết bị tại Intel Products Vietnam và tính năng tham quan nhà bằng mô hình 3D cho Estagent, sản phẩm giành giải Nhì tại OpenAI Codex Hackathon Vietnam."
     ],
     "skills": [
       "Python",
@@ -529,8 +529,8 @@ export const profiles = {
   "dat": {
     "portfolio": "https://truongminhdatportfolio.io.vn/",
     "bio": [
-      "Đạt studies investment economics at UEH and works on business analysis and finance at SAVINA. For GreenFlow, he helped evaluate the cost of cooling a building. For MeetMate, he assessed how much time an enterprise could save on meetings.",
-      "Đạt học Kinh tế đầu tư tại UEH và phụ trách phân tích nghiệp vụ, tài chính tại SAVINA. Với GreenFlow, Đạt cùng nhóm đánh giá chi phí làm mát tòa nhà. Với MeetMate, Đạt ước tính thời gian doanh nghiệp có thể tiết kiệm trong các cuộc họp."
+      "Đạt assesses the financial impact of AI tools for energy management and meeting automation. His work spans investment planning at Sun Group and business analysis for MeetMate, which won the LPBank challenge at the VNPT AI Hackathon.",
+      "Đạt phân tích hiệu quả tài chính của các giải pháp AI giúp tiết kiệm điện cho tòa nhà và tự động ghi biên bản họp. Anh từng tham gia lập kế hoạch đầu tư tại Sun Group và phụ trách phân tích nghiệp vụ cho MeetMate, sản phẩm giành giải Nhất thử thách LPBank tại VNPT AI Hackathon."
     ],
     "skills": [
       "Business analysis",
