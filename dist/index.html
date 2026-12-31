@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060c12">
+  <meta name="description" content="Meet SAVINA, a five-person AI software team in Vietnam. Discover our capabilities in product development, applied AI and software engineering.">
+  <title>SAVINA — AI Software Team</title>
+  <link rel="icon" href="favicon.svg?mono" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
+  <link rel="modulepreload" href="vendor/three.module.min.js">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="night.css">
+  <link rel="stylesheet" href="flight.css">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="controls.css">
+  <link rel="stylesheet" href="showcase.css">
+  <script>document.documentElement.classList.add('js'); try{if(localStorage.getItem('savina-language')==='vi')document.documentElement.lang='vi'}catch{}</script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="svgdefs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 20 20">
+      <path d="M2.8 10h14.4M10.8 3.6l6.4 6.4-6.4 6.4" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="mark" viewBox="0 0 38 34">
+      <path fill="currentColor" d="M10.5 1H38l-5.6 7.5H4.9L10.5 1ZM4.1 10.2h10.7l7.2 3H31l4.6 6.4-2 3.7H23l-7.2-3H6.7l-4.6-6.5 2-3.6ZM5.7 25H33l-5.6 7.5H0L5.7 25Z"/>
+    </symbol>
+  </svg>
+  <div id="prelude" hidden>
+    <div aria-hidden="true"><svg viewBox="0 0 38 34"><use href="#mark"/></svg>SAVINA</div>
+    <progress max="100" value="0" aria-label="Loading SAVINA"></progress>
+    <span aria-hidden="true">0%</span>
+  </div>
+  <script>
+    {
+      const loader = document.getElementById('prelude');
+      const root = document.documentElement;
+      let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        const motion = localStorage.getItem('savina-motion');
+        if (motion) reduce = motion === 'reduce';
+      } catch {}
+      root.classList.toggle('reduced', reduce);
+      if (reduce || (location.hash && location.hash !== '#home')) {
+        loader.remove();
+      } else {
+        if (root.lang === 'vi') loader.querySelector('progress').setAttribute('aria-label', 'Đang tải SAVINA');
+        loader.hidden = false;
+        // If startup stalls or fails, leave the static page accessible.
+        const dismiss = () => loader.remove();
+        document.querySelector('script[type="module"]').addEventListener('error', dismiss, {once:true});
+        document.addEventListener('focusin', dismiss, {once:true});
+        setTimeout(dismiss, 6000);
+      }
+    }
+  </script>
+  <a class="skip" href="#capabilities" data-vi="Xem năng lực">Skip to capabilities</a>
+  <header id="nav">
+    <a class="brand" href="#home" aria-label="Savina home"><svg aria-hidden="true"><use href="#mark"/></svg><span>SAVINA</span></a>
+    <div class="scrim"></div>
+    <div class="nav-corner">
+      <a class="quick-contact action" href="#contact"><span data-vi="Liên hệ">Get in touch</span><svg class="arr ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button id="toggle" class="action" aria-expanded="false" aria-controls="links"><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav id="links" aria-label="Main" inert>
+        <a href="#home" data-vi="Trang chủ">Home</a>
+        <a href="#about" data-vi="Về chúng tôi">About us</a>
+        <a href="#story" data-vi="Cách làm">Approach</a>
+        <a href="#capabilities" data-vi="Năng lực">Capabilities</a>
+
+        <a href="#projects" data-vi="Dự án">Projects</a>
+
+        <a href="#team" data-vi="Đội ngũ">Team</a>
+        <a href="#contact" data-vi="Liên hệ">Contact</a>
+        <div class="options"><button class="lang" data-vi="English">Tiếng Việt</button><button class="motion" aria-pressed="false">Reduce motion</button></div>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div id="home">
+      <div id="stage">
+        <div id="visuals" aria-hidden="true">
+          <canvas id="world"></canvas>
+          <div id="still" class="hero-still"></div>
+          <div class="scene-shade"></div>
+        </div>
+        <section class="hero">
+          <div class="hero-title">
+            <p class="intro"><i aria-hidden="true"></i><span data-vi="Đội ngũ phát triển phần mềm tích hợp AI">AI-integrated software team</span></p>
+            <h1>SAVINA</h1>
+          </div>
+          <div class="meta">
+            <span data-vi="TP. Hồ Chí Minh, Việt Nam">Ho Chi Minh City, VN</span>
+            <a href="#about"><svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19"/><path d="M20 12v16m-7-7 7 7 7-7"/></svg><span data-vi="Cuộn để khám phá">Scroll to explore</span></a>
+          </div>
+        </section>
+        <section class="about" aria-labelledby="about-title" inert>
+          <h2 class="bracket" id="about-title"><span data-vi="Về chúng tôi">About us</span></h2>
+          <p data-vi="SAVINA là nhóm 5 thành viên tại TP.HCM. Chúng tôi kết hợp nghiên cứu AI và kỹ thuật phần mềm để xây dựng sản phẩm phục vụ công việc hằng ngày.">We’re a team of five based in Ho&nbsp;Chi&nbsp;Minh&nbsp;City. We turn AI research into software for everyday work.</p>
+          <dl class="figures">
+            <div><dt data-vi="Thành viên">Team members</dt><dd>5</dd></div>
+            <div><dt data-vi="Nghiên cứu">Research studies</dt><dd>10</dd></div>
+            <div><dt data-vi="Giải thưởng">Awards won</dt><dd>17</dd></div>
+            <div><dt data-vi="Tổng giải ước tính">Est. prize value</dt><dd>600M VND</dd></div>
+          </dl>
+        </section>
+        <div class="flight-path" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 28 52"><g fill="#cbd7e7"><path d="M13 0h2v6h2v5h2v17l8 11v3l-10-3H11L1 42v-3l8-11V11h2V6h2z"/></g><path fill="#506780" d="M14 13l3 6h-6zm-1 9h2v14h-2zM6 37l4-7v6zm16 0-4-7v6z"/><path class="plume" fill="#ffc890" d="M10 40h8l-1 5-3 7-3-7z"/></svg>
+        </div>
+        <div class="scenes" id="narrative">
+          <section class="beat discovery" data-poster="meeting">
+            <h2 data-vi="Hiểu những khó khăn của bạn.">Understanding your challenges.</h2>
+            <p data-vi="Trước khi phát triển phần mềm, điều đầu tiên cần làm là tìm hiểu cách đội ngũ của bạn làm việc, khâu nào tốn thời gian và thay đổi nào sẽ giúp ích nhất.">Before anything is built, the focus is on how your team works, where time is lost, and what would help most.</p>
+          </section>
+          <section class="beat" data-poster="agents">
+            <h2 data-vi="AI agent.">AI agents.</h2>
+            <p data-vi="Chúng tôi xây dựng AI agent có thể lập kế hoạch và tự động hóa quy trình nhiều bước trên các công cụ doanh nghiệp đang dùng.">We build AI agents that plan and automate multi-step workflows across the tools your team uses.</p>
+          </section>
+          <section class="beat" data-poster="software">
+            <h2 data-vi="Phát triển phần mềm.">Software development.</h2>
+            <p data-vi="Chúng tôi phát triển ứng dụng web và API để tích hợp AI vào sản phẩm và hệ thống hiện có của doanh nghiệp.">We develop web applications and APIs that bring AI into your existing products and systems.</p>
+          </section>
+          <section class="beat" data-poster="source">
+            <h2 data-vi="Tìm kiếm và hỏi đáp.">AI search.</h2>
+            <p data-vi="Chúng tôi xây dựng công cụ tìm kiếm và trợ lý AI có thể trả lời câu hỏi dựa trên tài liệu và dữ liệu nội bộ.">We build search tools and AI assistants that answer questions using your internal documents and data.</p>
+          </section>
+          <section class="beat" data-poster="city">
+            <h2 data-vi="Phân tích dự báo.">Predictive analytics.</h2>
+            <p data-vi="Chúng tôi huấn luyện mô hình học máy để phân tích xu hướng và dự báo nhu cầu từ dữ liệu kinh doanh.">We train machine learning models to identify trends and forecast demand from business data.</p>
+          </section>
+          <section class="beat" data-poster="tracking">
+            <h2 data-vi="Hình ảnh và giọng nói.">Vision &amp; speech.</h2>
+            <p data-vi="Chúng tôi phát triển phần mềm nhận diện vật thể trong ảnh và video, trích xuất văn bản và chuyển giọng nói thành chữ.">We build software that recognises objects in images and video, extracts text and transcribes speech.</p>
+          </section>
+          <section class="beat" data-poster="engineering">
+            <h2 data-vi="Hạ tầng AI.">AI infrastructure.</h2>
+            <p data-vi="Chúng tôi triển khai mô hình AI thành dịch vụ và tối ưu tốc độ xử lý, bộ nhớ và chi phí vận hành.">We deploy AI models as services and optimise their speed, memory use and running costs.</p>
+          </section>
+        </div>
+      </div>
+      <div id="about"></div>
+      <div id="story" aria-hidden="true"></div>
+      <div id="software" aria-hidden="true"></div>
+    </div>
+    <div id="light">
+      <section id="capabilities" class="pad" aria-labelledby="cap-title">
+        <h2 class="section-name" id="cap-title" data-reveal data-vi="Năng lực.">Capabilities.</h2>
+        <div id="skills"></div>
+      </section>
+      <section id="backgrounds" aria-labelledby="background-title">
+        <h2 id="background-title" class="section-name" data-reveal data-vi="Nơi chúng tôi học tập và làm việc.">Where we studied and worked.</h2>
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="brand-cut" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 -1 -1 0 2.91"/><feComposite in2="SourceGraphic" operator="in"/></filter></svg>
+        <div id="institutions"></div>
+      </section>
+      <section id="projects" class="pad" aria-labelledby="project-title">
+        <h2 id="project-title" class="section-name" data-reveal data-vi="Dự án tiêu biểu.">Project showcase.</h2>
+        <div id="project-index" class="work-grid"></div>
+        <div id="project-more"></div>
+      </section>
+      <section id="team" class="pad" aria-labelledby="team-title">
+        <div id="team-lens" aria-hidden="true"></div>
+        <div class="roster">
+          <h2 id="team-title" class="section-name" data-reveal data-vi="Đội ngũ SAVINA.">Our team.</h2>
+          <div id="members"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <section id="detail-view" role="main" aria-labelledby="detail-title" tabindex="-1" hidden></section>
+  <footer id="contact">
+    <canvas id="trails" aria-hidden="true"></canvas>
+    <div class="foot-main">
+      <h2 data-reveal data-vi="Cùng giải bài toán của bạn.">What would you like to build?</h2>
+      <div><p data-reveal data-vi="Hãy cho nhóm SAVINA biết công việc đang chậm ở khâu nào, ai bị ảnh hưởng và bạn muốn cải thiện điều gì.">Tell our team which part of your workflow slows people down, who it affects and what a better outcome would look like.</p>
+        <a class="btn primary action" href="mailto:quanh4722@gmail.com?subject=SAVINA%20%2F%20Project%20inquiry"><span data-vi="Liên hệ SAVINA">Get in touch</span><svg class="arr ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <a class="brand" href="#home" aria-label="Savina home"><svg aria-hidden="true"><use href="#mark"/></svg>SAVINA</a>
+      <small>© 2026 SAVINA<br><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="osm-credit">© OpenStreetMap contributors</a></small>
+      <nav><a href="#story" data-vi="Cách làm">Approach</a><a href="#capabilities" data-vi="Năng lực">Capabilities</a><a href="#projects" data-vi="Dự án">Projects</a><a href="#team" data-vi="Đội ngũ">Team</a></nav>
+      <div class="controls"><button class="lang" data-vi="English">Tiếng Việt</button><button class="motion" aria-pressed="false">Reduce motion</button></div>
+      <a class="back action" href="#home"><span data-vi="Về đầu trang">Back to top</span><svg class="arr up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

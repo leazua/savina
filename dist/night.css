@@ -1,0 +1,42 @@
+/* Dark surfaces from the capabilities index to the footer. */
+#light,
+#detail-view,
+#contact {
+  --night: #03060b;
+  --type: #eef4fb;
+  --copy: #c3cedc;
+  --muted: #a8b8ca;
+  --beam: #91efff;
+  --rule: rgba(169, 198, 226, .25);
+  color-scheme: dark;
+  background: var(--night);
+  color: var(--type);
+}
+:is(#light,#contact,#detail-view) ::selection {
+  background: var(--beam);
+  color: var(--night);
+}
+:is(#light,#contact,#detail-view) :is(a,button):focus-visible {
+  outline-color: var(--beam);
+}
+#diagram .dm-controls button { color: var(--copy) }
+#diagram .dm-controls button[aria-pressed=true] { color: var(--beam); font-weight: 550 }
+#diagram .dm-controls button:focus-visible { outline-offset: -2px }
+
+/* The legacy trail is drawn into a transparent canvas. Map only its ink
+   to cyan, leaving all overlaid text and controls at full contrast. */
+#contact #trails {
+  filter: invert(1) hue-rotate(15deg);
+  opacity: .36;
+  pointer-events: none;
+}
+#contact .foot-bottom {
+  border-color: var(--rule);
+  color: var(--copy);
+}
+#contact .foot-bottom .brand { color: var(--type) }
+#contact .osm-credit { color: var(--muted); text-decoration-color: #5a7487 }
+@media (hover:hover) {
+  #diagram .dm-controls button:hover,
+  #contact .foot-bottom :is(a,button):hover { color: var(--beam) }
+}
