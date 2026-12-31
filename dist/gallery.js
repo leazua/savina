@@ -424,7 +424,9 @@ export function connectPages(navigate,stop){
     if(!dest.match(/^#(project|profile)\//)&&!view.contains(link)&&!link.matches('.crumb'))return;
     e.preventDefault();
     stop();
-    if(link.matches('.crumb')&&history.state?.origin===dest){
+    // A restored tab can retain the project origin without a usable back entry.
+    // Route All projects directly, just like the link at the end of the case.
+    if(dest!=='#projects'&&link.matches('.crumb')&&history.state?.origin===dest){
       history.back();return;
     }
     if(!dest.includes('/')){navigate(dest);return}
