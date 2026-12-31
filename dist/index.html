@@ -46,17 +46,6 @@
         pre.rel='modulepreload';
         pre.fetchPriority='high';
         pre.href='space.js';
-        // Let the renderer use the connection first. Fetch the maps during
-        // GPU preparation, using the same CORS mode as Three's TextureLoader.
-        pre.addEventListener('load',()=>{
-          for(const layer of ['atlas','vietnam','clouds']){
-            const tile=document.createElement('link');
-            tile.rel='preload';tile.as='image';tile.fetchPriority='low';
-            tile.crossOrigin='anonymous';
-            tile.href='/assets/earth-'+layer+'.webp';
-            document.head.append(tile);
-          }
-        },{once:true});
         document.head.append(pre);
       }
     }

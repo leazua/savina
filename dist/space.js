@@ -1,4 +1,5 @@
 import { createUniverse } from './universe.js';
+import { preloadEarth } from './earth.js';
 import { createSkyline } from './skyline.js';
 import * as THREE from './vendor/three.module.min.js';
 import { createOffice } from './office.js';
@@ -8,6 +9,7 @@ import { createCity } from './city.js';
 import { createInfrastructure } from './infrastructure.js';
 
 export function createSpace(canvas) {
+  if(document.getElementById('prelude'))preloadEarth();
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
   const scenes=[createOffice,createRetrieval,createCity,createVision,createInfrastructure,createSkyline];
   const paint=[];
@@ -61,63 +63,84 @@ export function createSpace(canvas) {
     [1,.16],[1,.87],[2,.43],[3,.2],[3,.6],[4,.4],earthPass
   ];
   const shots=queue.length;
-  let working=false,pending=null,due=0,complete=false;
-  const remaining=()=>queue.length+Number(working||!!pending);
-  function prepare(s,t){
-    if(working)return;
-    // Only draw to the default framebuffer immediately before the live draw.
-    // The tiny scissor preserves the same colour-space programs as the shot.
-    if(pending){
-      const draw=pending;pending=null;
-      renderer.setScissor(0,0,1,1);renderer.setScissorTest(true);
-      try{draw()}
-      catch(err){console.warn('Warm frame skipped',err)}
-      finally{renderer.autoClear=true;renderer.setScissorTest(false)}
-      if(!document.getElementById('prelude'))return;
-    }
-    if(!queue.length)return;
-    // Construction, shader compilation and upload get separate slices.
-    // Keep the original deadline when idle time is scarce during long scrolls.
-    const shot=queue[0];
-    if(shot===earthPass&&universe&&!universe.texturesSettled)return;
+  let working=false,due=0,complete=false;
+  const started=new Set(),compiling=new Set();
+  const remaining=()=>queue.length;
+  function argsFor([id,p,focus=0]){
+    const args=[p,id===3&&p>.3?7:12,aspect,0,0,focus];
+    if(id===0&&focus===1)args.push(null,42,.44);
+    return args;
+  }
+  // Three traverses the whole scene (including hidden meshes) on compile.
+  // Link once per scene, then draw every original viewpoint for its uploads.
+  async function link(shot){
+    const id=shot[0];
+    started.add(id);
+    compiling.add(id);
+    try{await get(id).compile(argsFor(shot))}
+    catch(err){console.warn('Scene preparation skipped',err)}
+    finally{compiling.delete(id)}
+  }
+  function idleLink(s,shot){
     working=true;
     due||=performance.now()+160;
-    const job=async deadline=>{
-      try{
-        if(document.hidden||s.reduced||s.light<=0||document.documentElement.classList.contains('detail-open'))return;
-        if(deadline&&!deadline.didTimeout&&deadline.timeRemaining()<6&&performance.now()<due)return;
-        due=0;
-        const [id,p,focus=0]=shot;
-        const active=id===5?s.approach>=.76:id>=0&&s.approach>=1&&s.chapter===id;
-        if(id>=0&&!active&&!paint[id]){
-          get(id);
-          if(!document.getElementById('prelude'))return;
-        }
-        queue.shift();
-        if(active)return;
-        if(id===-2){pending=()=>renderer.render(transition,camera);return}
-        if(id===-1){
-          if(universe&&s.approach*9<p)pending=()=>universe(p,t,aspect,0,0,()=>{});
-          return;
-        }
-        const args=[p,id===3&&p>.3?7:12,aspect,0,0,focus];
-        if(id===0&&focus===1)args.push(null,42,.44);
-        const draw=paint[id];
-        await draw.compile(args);
-        pending=()=>{args[2]=aspect;draw(...args)};
-      }catch(err){
-        if(queue[0]===shot)queue.shift();
-        console.warn('Scene preparation skipped',err);
-      }finally{working=false}
+    const job=deadline=>{
+      working=false;
+      if(document.hidden||s.reduced||s.light<=0||document.documentElement.classList.contains('detail-open'))return;
+      if(deadline&&!deadline.didTimeout&&deadline.timeRemaining()<6&&performance.now()<due)return;
+      due=0;
+      // Split construction from linking during interactive scrolling.
+      const id=shot[0];
+      if(!paint[id]){
+        try{get(id)}catch(err){started.add(id);console.warn('Scene preparation skipped',err)}
+      }else link(shot);
     };
-    if(document.getElementById('prelude'))job();
-    else if(window.requestIdleCallback)window.requestIdleCallback(job,{timeout:Math.max(1,due-performance.now())});
+    if(window.requestIdleCallback)window.requestIdleCallback(job,{timeout:Math.max(1,due-performance.now())});
     else setTimeout(job,32);
+  }
+  function prepare(s,t){
+    if(!queue.length||working)return;
+    const loading=!!document.getElementById('prelude');
+    const stop=performance.now()+7;
+    // Start one independent scene per frame while the previous program
+    // links. Keep the draw order and never count an in-flight shot as done.
+    if(loading&&compiling.size<2){
+      const next=queue.find(([id])=>id>=0&&!started.has(id));
+      if(next)link(next);
+    }
+    for(let n=0;n<(loading?3:1)&&queue.length;n++){
+      const shot=queue[0], [id,p]=shot;
+      if(shot===earthPass&&universe&&!universe.texturesSettled)return;
+      if(compiling.has(id))return;
+      const active=id===5?s.approach>=.76:id>=0&&s.approach>=1&&s.chapter===id;
+      if(!active&&id>=0&&!started.has(id)){
+        if(!loading)idleLink(s,shot);
+        return;
+      }
+      renderer.setScissor(0,0,1,1);renderer.setScissorTest(true);
+      try{
+        if(id===-2)renderer.render(transition,camera);
+        else if(id===-1){
+          if(universe&&s.approach*9<p)universe(p,t,aspect,0,0,()=>{});
+        }else if(!active)paint[id]?.(...argsFor(shot));
+      }catch(err){console.warn('Warm frame skipped',err)}
+      finally{renderer.autoClear=true;renderer.setScissorTest(false)}
+      queue.shift();
+      if(performance.now()>=stop)return;
+    }
   }
   function layer(id,p,t){
     get(id)(p,t,aspect,x,y,0);
   }
   return {
+    prime(){
+      if(universe||!renderer.extensions.has('KHR_parallel_shader_compile'))return;
+      // Issue links before the first animation tick. The office constructs
+      // CPU-side geometry while the GPU works on the opening programs.
+      universe=createUniverse(renderer,aspect);
+      renderer.compile(transition,camera);
+      link(queue.find(([id])=>id===0));
+    },
     get progress(){
       return complete?1:Math.max(0,(shots-remaining())/(shots+1));
     },

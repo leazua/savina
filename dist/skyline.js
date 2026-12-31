@@ -342,7 +342,9 @@ function illuminate(tower,u,probe){
     if(item.isPoints)mat.opacity*=.79;
     if(item.name==='Facade lighting')mat.opacity*=.73;
     const pane=item.name==='Glass recesses', metal=item.name==='Steel and curtain wall';
-    mat.customProgramCacheKey=()=>item.name;
+    // Use shader variants for the key. Colours, brightness and point size
+    // vary by material, while the two line sets and two light sets share GLSL.
+    mat.customProgramCacheKey=()=>pane?'tower-glass':metal?'tower-steel':'tower-scan';
     mat.onBeforeCompile=shader=>{
       if(pane)Object.assign(shader.uniforms,probe);
       shader.uniforms.plane=u.level;shader.uniforms.beam=u.beam;shader.uniforms.atWindow=u.closer;

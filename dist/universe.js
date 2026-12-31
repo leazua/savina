@@ -276,7 +276,7 @@ function flyBy(u,f,t,aspect,x,y){
   const distance=1.+.015*Math.sin(.376*t+.46)*sway;
   u.radius.value=early*(1+.021*f+.0029*f*f)*distance+(.72*far)*Math.pow(Math.max(0,f/23.5),5.86);
 }
-export function createUniverse(renderer){
+export function createUniverse(renderer,initialAspect){
   let seed=124567;
   function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
   const bits=new Uint8Array(256*256);
@@ -291,8 +291,30 @@ export function createUniverse(renderer){
   sun.material.blendSrc=T.OneFactor;
   sun.material.blendDst=T.OneMinusSrcAlphaFactor;
   const map=screenPass(common+galaxies+atlas,u);
-  let cache,chart,oldAspect=0,image,rocks,bridge,wake;
+  let cache,chart,oldAspect=0,image,rocks,bridge,wake,paintMaps=true;
+  function allocateMaps(aspect){
+    oldAspect=aspect;
+    cache?.dispose();
+    chart?.dispose();
+    cache=new T.WebGLRenderTarget(Math.min(2420,Math.ceil(1550*aspect)),Math.min(2048,Math.ceil(2050/aspect)),{depthBuffer:false});
+    cache.texture.wrapS=cache.texture.wrapT=T.MirroredRepeatWrapping;
+    chart=cache.clone();
+    paintMaps=true;
+  }
+  if(initialAspect){
+    // Compile each pass for the actual output colour space. Binding the
+    // cache matters even though these two targets use identical dimensions.
+    allocateMaps(initialAspect);
+    const destination=renderer.getRenderTarget();
+    renderer.setRenderTarget(cache);
+    try{
+      renderer.compile(fog,camera);
+      renderer.compile(map,camera);
+    }finally{renderer.setRenderTarget(destination)}
+    for(const pass of [night,eclipse,sun,exit])renderer.compile(pass,camera);
+  }
   const {sky,view,orbit,rim,planets,earth}=solarSystem(grain,rand);
+  if(initialAspect)renderer.compile(sky,view);
   function drawSystem(v,t,aspect,x,y,mobile){
     const approach=step(v,3.86,4.93);
     const glide=step(v,4.71,5.86);
@@ -350,18 +372,14 @@ export function createUniverse(renderer){
     const w=canvas.width,h=canvas.height;
     u.screen.value=aspect;u.height.value=h;u.phone.value=mobile;
     u.clockTime.value=t;u.scroll.value=v;u.eye.value.set(x,-y);
-    if(!cache||Math.abs(oldAspect-aspect)>.005){
-      oldAspect=aspect;
-      cache?.dispose();
-      chart?.dispose();
-      cache=new T.WebGLRenderTarget(Math.min(2420,Math.ceil(1550*aspect)),Math.min(2048,Math.ceil(2050/aspect)),{depthBuffer:false});
-      cache.texture.wrapS=cache.texture.wrapT=T.MirroredRepeatWrapping;
-      chart=cache.clone();
+    if(!cache||Math.abs(oldAspect-aspect)>.005)allocateMaps(aspect);
+    if(paintMaps){
       renderer.setRenderTarget(cache);renderer.render(fog,camera);
       renderer.setRenderTarget(chart);renderer.render(map,camera);
       renderer.setRenderTarget(null);
       u.chart.value=chart.texture;
       u.stars.value=cache.texture;
+      paintMaps=false;
     }
     const shot=v/.09;
     const solar=shot>=28.4;

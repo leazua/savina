@@ -1,4 +1,5 @@
 import { build } from 'esbuild-wasm';
+import { sceneData } from './pack.mjs';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,7 +45,7 @@ const result=await build({
   outdir:'public/static',format:'esm',target:'es2022',metafile:true,
   entryNames:'[name]-[hash]',chunkNames:'[name]-[hash]',
   minifyWhitespace:true,minifyIdentifiers:true,legalComments:'inline',
-  plugins:[{
+  plugins:[sceneData,{
     name:'assets',
     setup(api){
       api.onLoad({filter:/[\\/](gallery|earth|showcase)\.js$/},({path:filename})=>({

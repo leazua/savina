@@ -92,6 +92,7 @@ export function createEffects(s){
       });
       space=module.createSpace(canvas);
       space.resize(s.width,s.height);
+      if(!s.reduced&&s.width&&s.height&&document.getElementById('prelude'))space.prime();
     }catch(e){failed=true;space=null; console.info('Using the 2D motion layer.',e.message)}
   }
   // Start the module request during page setup, before the first animation tick.

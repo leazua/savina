@@ -129,6 +129,24 @@ void main(){
   gl_FragColor=vec4(radiance,1.-smoothstep(.064,.119,altitude));
 }`;
 
+const layers={
+  atlas:'/assets/earth-atlas.webp',
+  region:'/assets/earth-vietnam.webp',
+  cover:'/assets/earth-clouds.webp'
+};
+
+// Queue the maps as soon as the renderer module arrives. Its modulepreload
+// load event can be delayed by synchronous WebGL context creation.
+export function preloadEarth(){
+  for(const href of Object.values(layers)){
+    const tile=document.createElement('link');
+    tile.rel='preload';tile.as='image';tile.fetchPriority='low';
+    tile.crossOrigin='anonymous'; // Match Three's TextureLoader.
+    tile.href=href;
+    document.head.append(tile);
+  }
+}
+
 export function buildEarth(){
   const object=new T.Group();
   object.name='Earth';
@@ -144,9 +162,9 @@ export function buildEarth(){
     return {value:tex};
   }
   const uniforms={
-    atlas:raster('/assets/earth-atlas.webp'),
-    region:raster('/assets/earth-vietnam.webp',false),
-    cover:raster('/assets/earth-clouds.webp'),
+    atlas:raster(layers.atlas),
+    region:raster(layers.region,false),
+    cover:raster(layers.cover),
     clock:{value:0}
   };
   uniforms.cover.value.wrapT=T.RepeatWrapping;
