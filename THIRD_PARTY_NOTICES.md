@@ -1,6 +1,6 @@
 # Third-party notices
 
-The [SAVINA copyright notice](./LICENSE) covers the team's original work. The following components retain their own terms.
+The [MIT License](./LICENSE) covers the team's original work. The following components retain their own terms.
 
 ## Code and fonts
 

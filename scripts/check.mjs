@@ -23,7 +23,7 @@ for(const url of pages){
   const home=pathname.endsWith('/');
   const html=read(pathname+(home?'index.html':'.html'));
   const license=html.match(/<a href="\/license\.txt"[^>]*>([^<]+)<\/a>/);
-  assert.equal(license?.[1],lang==='vi'?'Bảo lưu mọi quyền.':'All rights reserved.',url);
+  assert.equal(license?.[1],lang==='vi'?'Giấy phép MIT':'MIT License',url);
   assert(html.includes('href="https://www.openstreetmap.org/copyright"'),url);
   assert(html.includes('lang="'+lang+'"'));
   assert(html.includes('<link rel="canonical" href="'+url+'">'));

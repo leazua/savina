@@ -23,7 +23,7 @@ File paths in this guide start at the repository root. Edit `dist/` and run `pnp
 
 ## Scene credits and licenses
 
-See [SAVINA's terms](../LICENSE) for the team's original work and [third-party notices](../THIRD_PARTY_NOTICES.md) for the source files, credits and licenses. Keep the Three.js and Inter license texts with their respective files and the OpenStreetMap credit visible in the footer.
+See the [MIT License](../LICENSE) for the team's original work and [third-party notices](../THIRD_PARTY_NOTICES.md) for the source files, credits and licenses. Keep the Three.js and Inter license texts with their respective files and the OpenStreetMap credit visible in the footer.
 
 - [City data](../THIRD_PARTY_NOTICES.md#map-and-globe) comes from OpenStreetMap. Heights of surrounding buildings, some outlines and traffic are illustrative.
 - The structure of the tower follows the [Atkins Landmark 81 design case study](https://www.atkinsrealis.com/~/media/Files/A/atkinsrealis/download-centre/en/case-study/landmark-case-study.pdf). Intermediate terrace heights are estimated. The two decks use the dimensions of [Saigon Bridge 2](https://tphcm.chinhphu.vn/tphcm-khoi-cong-cau-sai-gon-2-1018424.htm) as a guide.

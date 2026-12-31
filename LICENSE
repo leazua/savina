@@ -1,41 +1,21 @@
-SAVINA website
-Copyright © 2026 SAVINA and the respective contributors. All rights reserved.
+MIT License
 
-This notice covers the original code, design, animations, text and media
-created for the SAVINA website, to the extent that SAVINA or its contributors
-hold the rights.
+Copyright (c) 2026 SAVINA and the respective contributors
 
-Obtain prior written permission from the relevant rights holder before
-copying, modifying, redistributing, republishing, deploying or otherwise
-reusing these materials, whether for commercial or noncommercial purposes.
-To request permission, email quanh4722@gmail.com with a link to the material
-and a description of how you plan to use it.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-This notice preserves any rights you have under applicable law, a separate
-agreement or GitHub's Terms of Service, including the ability to view and
-fork a public repository on GitHub.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-Third-party materials and separately licensed works retain their own terms.
-See the following file for sources and licenses.
-https://github.com/leazua/savina/blob/main/THIRD_PARTY_NOTICES.md
-
-
-Website SAVINA
-Bản quyền © 2026 thuộc về SAVINA và các tác giả tương ứng. Bảo lưu mọi quyền.
-
-Thông báo này áp dụng cho mã nguồn, thiết kế, hoạt ảnh, văn bản và nội dung
-đa phương tiện do nhóm sáng tạo cho website SAVINA, trong phạm vi quyền
-của SAVINA và từng tác giả.
-
-Bạn cần được chủ sở hữu quyền tác giả đồng ý trước bằng văn bản khi sao chép,
-chỉnh sửa, phân phối, đăng tải, triển khai hoặc sử dụng lại các tài liệu này
-cho mục đích thương mại hoặc phi thương mại. Để xin phép, hãy gửi email
-đến quanh4722@gmail.com kèm đường dẫn đến nội dung và mô tả mục đích sử dụng.
-
-Thông báo này giữ nguyên các quyền mà pháp luật, thỏa thuận riêng hoặc
-Điều khoản dịch vụ của GitHub cho phép, bao gồm quyền xem và tạo bản sao
-(fork) của kho mã công khai trên GitHub.
-
-Tài nguyên của bên thứ ba và các tác phẩm có giấy phép riêng vẫn tuân theo
-điều khoản tương ứng. Xem danh sách nguồn và giấy phép tại
-https://github.com/leazua/savina/blob/main/THIRD_PARTY_NOTICES.md
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
