@@ -54,7 +54,7 @@ const workLink = id=>projects.find(p=>p.id===id);
 const memberWork = id=>projects.filter(p=>p.parts.some(c=>c.member===id));
 
 const symbols={
-  'RMIT University Vietnam':'rmit','HCMUT · VNU-HCM':'hcmut',
+  'RMIT University Vietnam':'rmit','HCMUT · VNU-HCM':'hcmut','MLIoT Lab, HCMUT':'mliot',
   'University of Economics Ho Chi Minh City':'ueh','VinUniversity':'vinuni',
   'Gradion':'gradion','Intel Products Vietnam':'intel','FPT Software':'fpt','Manulife':'manulife',
   'Viettel Solutions':'viettel','Dibee':'dibee','Vinmec Central Park':'vinmec','Sun Group':'sun',
@@ -72,7 +72,7 @@ function track(list,heading,key){
     </div></div></div>`;
 }
 function backgrounds(){
-  $('#institutions').innerHTML=track(schools,t('Universities','Trường đại học'),'schools')+track(companies,t('Companies','Doanh nghiệp'),'companies');
+  $('#institutions').innerHTML=track(schools,t('Universities <br>and Labs','Trường đại học và phòng thí nghiệm'),'schools')+track(companies,t('Companies','Doanh nghiệp'),'companies');
 }
 function roster(){
   const list=$('#members'), lens=$('#team-lens');

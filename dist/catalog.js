@@ -2,6 +2,7 @@
 export const schools = [
   "RMIT University Vietnam",
   "HCMUT · VNU-HCM",
+  "MLIoT Lab, HCMUT",
   "University of Economics Ho Chi Minh City",
   "VinUniversity"
 ];

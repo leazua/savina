@@ -9,7 +9,7 @@
 
 .org-row{display:grid;grid-template-columns:clamp(132px,13.2vw,265px) minmax(0,1fr);align-items:center;padding:clamp(17px,1.75vw,40px) 0}
 .org-row h3,.cv-entry>span{font:400 clamp(.69rem,.83vw,.9rem)/1.45 'SFMono-Regular',Consolas,monospace;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
-.org-row h3{color:var(--beam);letter-spacing:.092em}
+.org-row h3{color:var(--beam);letter-spacing:.092em;text-wrap:balance}
 .org-mask{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 5%,#000 94%,transparent)}
 .org-track{display:flex;width:max-content;animation:ticker 32s linear infinite;--space:clamp(70px,7.1vw,142px)}
 .companies .org-track{animation-duration:56s;animation-direction:reverse}
@@ -18,7 +18,7 @@
 .org-logo{--w:7.6em;--h:2.8em;display:block;object-fit:contain;width:var(--w);height:var(--h);font-size:clamp(.84rem,1.12vw,1.44rem)}
 .mark-vinuni{--h:4.5em;--w:7.9em}
 .mark-ueh{--h:3.6em;--w:6.4em}
-.mark-hcmut{--h:4.55em;--w:4.55em}
+.mark-hcmut,.mark-mliot{--h:4.55em;--w:4.55em}
 .mark-rmit{--w:10.2em;--h:3.55em}
 .mark-gradion{--w:8.8em}
 .mark-intel{--w:5.4em}
