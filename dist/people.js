@@ -58,7 +58,8 @@ export function outline(lang, select){
     const fold=document.createElement('section');
     fold.className='fold';
     const id='skills-'+n;
-    fold.innerHTML=`<button type="button" id="${id}-title" aria-controls="${id}" aria-expanded="false">
+    // Start at the final height so early Back clicks land on the right section.
+    fold.innerHTML=`<button type="button" id="${id}-title" aria-controls="${id}" aria-expanded="${n===active}">
         <small aria-hidden="true">${String(n+1).padStart(2,'0')}</small>
         <span>${local(item.title)}</span><i aria-hidden="true"></i>
       </button>

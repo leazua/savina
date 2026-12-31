@@ -179,6 +179,8 @@ function go(to){
   stopTravel();showMenu(false);closePage();dirty=true;
   const token=travel;
   const dest=$(to), from=scrollY;
+  // Capture the departure position before scrolling for browser Back/Forward.
+  if(currentRoute()!==to)history.pushState({},'',pageUrl(to,lang));
   const y=Math.min(document.documentElement.scrollHeight-innerHeight,Math.max(0,dest.getBoundingClientRect().top+from));
   const cinema=!reduced&&['#about','#story'].includes(to)&&Math.max(y,from)<unit*(marks.story+1.5);
   const skipFlight=!cinema&&Math.min(from,y)<total&&Math.abs(y-from)>3*unit;
@@ -195,12 +197,12 @@ function go(to){
     if(t<1)requestAnimationFrame(step);
     else {
       activelyScrolling=false;
-      if(currentRoute()!==to)history.pushState({},'',pageUrl(to,lang));
       dest.tabIndex=-1;
       dest.focus({preventScroll:true});
     }
   }
-  requestAnimationFrame(step);
+  if(duration)requestAnimationFrame(step);
+  else step(previous);
 }
 $$('a[href^="#"]').filter(a=>!a.closest('#detail-view')).forEach(a=>a.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
