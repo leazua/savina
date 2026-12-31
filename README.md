@@ -1,39 +1,65 @@
-# SAVINA
+<p align="center">
+  <a href="https://savina-ai.vercel.app/"><img src="./dist/assets/projects/quan-savina-website.webp" width="100%" alt="SAVINA beside the black hole in the opening scene"></a>
+</p>
 
-Run `node preview.cjs` here and open [the preview](http://127.0.0.1:4196/). The `dist` folder is the complete static site. There is no build step.
+<p align="center">
+  <a href="https://savina-ai.vercel.app/"><strong>View live site ↗</strong></a> &nbsp; · &nbsp; <a href="https://savina-ai.vercel.app/#projects"><strong>Showcase</strong></a> &nbsp; · &nbsp; <a href="https://savina-ai.vercel.app/#team"><strong>Team</strong></a> &nbsp; · &nbsp; <a href="./docs/README.vi.md"><strong>Tiếng Việt</strong></a>
+</p>
 
-## Editing
+**SAVINA** is a five-person AI software team in Vietnam. Explore the portfolio in English or Vietnamese. Scroll from orbit into a meeting room in Ho Chi Minh City, or [go straight to the work](https://savina-ai.vercel.app/#projects).
 
-- Project Showcase uses bilingual entries in `dist/cases.js` and the four sections in `dist/showcase.js`. The layout lives in `dist/showcase.css`. Other archived work uses the original catalog. Leave unavailable media out of the project record to show a translated update notice. Local demo files live in `dist/assets/demos`, with posters and evidence in `dist/assets/projects`. External links, Google Drive previews and videos from other portfolios require an internet connection.
+## From orbit to the office
 
-- The opening text, section headings, navigation and contact links are in `dist/index.html`. English is the default. Vietnamese strings are in the corresponding `data-vi` attributes.
-- Edit the capabilities, team identities and roles in `dist/people.js`. Edit the bilingual profile records, projects, awards and affiliations in `dist/catalog.js`. The profile tabs, galleries, logo tracks and project grid are in `dist/gallery.js` and `dist/gallery.css`. The interactive capability diagrams are in `dist/demos.js`.
-- Open `#software` for the animated laptop, `#backgrounds` for affiliations, `#projects` for the showcase or `#team` for the team. Member and project pages have direct links such as `#profile/quan` and `#project/minute`. The showcase opens with six products and expands to ten. Six more studies have full case pages accessible from the relevant profiles.
-- Open `#capabilities` to test the four expandable topics. Arrow keys move between headings. The Back link and Escape return from a project to the originating profile tab or project list.
-- Common buttons, menu transitions, tab indicators and responsive tap targets are styled in `dist/controls.css`. The directional arrow symbol is in `dist/index.html`.
-- The opening and six capability scenes share the camera path in `dist/pace.js`. The cockpit and the approach to Earth each use 32% more scroll distance. `dist/scroll.js` forwards wheel input to `dist/journey.js`, which eases from flight to reading speed as the last scene leaves the screen. Reversing in the reading sections cancels the remaining glide. Touch, keyboard, zoom and reduced motion use native browser scrolling.
-- The star field and accretion disk are in arc.js. The camera and solar system are in universe.js, wake.js and limb.js. The progress bar follows font, page and 3D scene preparation. The WebGL renderer in space.js loads through effects.js.
-- [Approach](http://127.0.0.1:4196/#story) opens on a three-person discussion. The camera backs through the doorway and moves right to the workstation. `dist/meeting.js` positions the room and camera, `dist/meeting-model.js` builds and lights the geometry, and `dist/colleagues.js` animates the participants. The two `meeting` WebP files in `dist/assets` provide stills for the discussion.
-- The aerial sequence uses 3D geometry in skyline.js, landmark.js and bridge.js. The hero.webp and hero-m.webp frames are rendered from the scene for reduced motion and browsers without WebGL. The moving camera, facade lights, traffic, water reflections and scan are rendered locally.
-- The scanner in `tracker.js` follows projected 3D targets in the skyline and office. The office shares the approach lens in `studio.js` with the tower. A probe in `glazing.js` renders the district once to provide reflections for the glass. The office uses `office.js`, `floor.js` and a seated character in `worker.js`. The software scene uses the 3D laptop in `notebook.js` and the animated local interface in `workbench.js`. The suspended graph in `projection.js` uses the same simulated energy demand data as the screen. Moving the mouse along either plot moves the inspection line on both plots and its reflection on the keyboard. The animation resumes automatically. The remaining scenes use `retrieval.js`, `city.js`, `vision.js` and `infrastructure.js`. Walking characters are built in `humans.js`.
-- The visual sequences use simulated activity and illustrative data. They do not request microphone, camera, email or document access. The reduced-motion alternatives are in `dist/assets`. The language and motion preferences are saved in the current browser.
-- The contact button opens the visitor’s email application. It currently uses Quân’s public address.
+<p align="center">
+  <a href="https://savina-ai.vercel.app/#about"><img width="32%" src="./dist/assets/landmark.webp" alt="Landmark 81 at night"></a>
+  <a href="https://savina-ai.vercel.app/#story"><img width="32%" src="./dist/assets/meeting.webp" alt="The discovery meeting"></a>
+  <a href="https://savina-ai.vercel.app/#software"><img width="32%" src="./dist/assets/software.webp" alt="An interactive energy forecast"></a>
+</p>
 
-Three.js and Inter are included locally with their license files in `dist/vendor` and `dist/assets`.
+The camera follows one path in both directions. The flight slows as the cockpit comes into view and again on the approach to Earth. At the desk, move the pointer over the energy chart. A single data point lights up on the laptop, the projection beside it and the reflection on the keyboard.
 
-## Scene credits
+- [**Camera path**](./dist/pace.js) maps scroll distance to scene time, so the camera and captions stay together.
+- [**Scene preparation**](./dist/space.js) warms up the WebGL scenes one at a time. Visitors can switch to still images with **Reduce motion**.
+- [**Project pages**](./dist/showcase.js) load a video player only when someone presses play.
 
-- Street segments, river banks, parks and building footprints in dist/saigon.js © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The transformed geographic data in that file is provided under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The local origin is 10.79510° N, 106.72183° E. Heights of surrounding buildings, some outlines and traffic are illustrative.
-- The structure of the tower follows the [Atkins Landmark 81 design case study](https://www.atkinsrealis.com/~/media/Files/A/atkinsrealis/download-centre/en/case-study/landmark-case-study.pdf). Intermediate terrace heights are estimated. The two decks use the dimensions of [Saigon Bridge 2](https://tphcm.chinhphu.vn/tphcm-khoi-cong-cau-sai-gon-2-1018424.htm) as a guide.
-- The seated office figure is adapted from Male.fbx in [Low Poly Character Template by fadilzzakfanzz](https://www.cgtrader.com/free-3d-models/character/human-anatomy/low-poly-character-template-free-3d-asset). The application uses the dressed, posed figure with hand and head movements. The original FBX and Blender templates are excluded. Keep the character integrated in this scene. See the original listing for the terms of any separate use.
-- The new opening is rendered by `dist/universe.js` with original shaders for lensing, accretion, gas and the solar flyby. `cockpit.js`, `asteroids.js` and `earth.js` share the WebGL context. The night side faces the observer as the view approaches southern Vietnam. This is a visual journey with compressed distances. The office is a fictional setting. The Approach link opens the client discovery step before the six capability scenes.
-- Geography uses [Natural Earth land data](https://www.naturalearthdata.com/about/terms-of-use/), [NASA Earth Observatory night lights](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) by Joshua Stevens using Suomi NPP VIIRS data from Miguel Román, NASA GSFC, and [NASA Blue Marble cloud cover](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/). The textures are local map data for the globe.
-- Visual references include [Fantik Studio](https://fantik.studio/) for the space flight and [Pheratech](https://www.pheratech.com/) for the scanner scenes.
+## Project showcase
 
-## About section source notes
+Each link opens a case study with **Problem**, **Solution**, **Tech** and **Impact**. The [team profiles](https://savina-ai.vercel.app/#team) include six additional research studies.
 
-The four numbers live in `dist/index.html` under `.figures`. They represent the five members’ combined record, including team results at events where only some of the five took part. Each shared prize appears once. The prize value is an estimate rounded to 600M VND for display. It includes the face value of service vouchers and API credits. Amounts for competitions without a documented individual award value are omitted from the monetary total.
+| Project | What it does |
+| :--- | :--- |
+| [**Estagent**](https://savina-ai.vercel.app/#project/estagent) | Follow a floor plan through linked room panoramas and ask a guide about the layout. |
+| [**Sundew**](https://savina-ai.vercel.app/#project/sundew) | Trace a payment request back to the original exchange in a suspected scam call. |
+| [**MeetMate**](https://savina-ai.vercel.app/#project/meetmate) | Separate suggestions from commitments before sending the meeting notes. |
+| [**PILLARS**](https://savina-ai.vercel.app/#project/pillars) | Review wristband alerts for possible falls or freezing of gait in people with Parkinson’s. |
+| [**SAVINA**](https://savina-ai.vercel.app/#project/savina) | Match food donations to household needs and dispatch perishable items first. |
+| [**GreenFlow**](https://savina-ai.vercel.app/#project/greenflow) | Test a cooling schedule in a building model before changing occupied rooms. |
+| [**MINUTE**](https://savina-ai.vercel.app/#project/minute) | Jump from an answer to the exact moment in a recorded lesson or meeting. |
+| [**ATOMS**](https://savina-ai.vercel.app/#project/atoms) | Build a banking workflow from a screen recording and choose where a person approves it. |
+| [**S.C.E.N.T.**](https://savina-ai.vercel.app/#project/scent) | Find a fragrance by describing a scent, then try the suggested bottles at a smart shelf. |
+| [**Software Factory**](https://savina-ai.vercel.app/#project/software-factory) | Follow a feature request from prototype to GitHub issues, tested code and staging. |
 
-- [Đạt's research record](https://truongminhdatportfolio.io.vn/education.html#celg) includes four student studies. An's work covers fake news classification, streaming ASR, breast ultrasound and edge-cloud HVAC control. Phước has [one accepted conference paper](https://csonet-conf.github.io/csonet26/index.php/accepted-papers/index.html) and [a depth completion manuscript](https://phuoc-os.vercel.app/research/depth-completion). The ten studies include work at different stages of publication.
-- The awards include four UEH student research prizes, two research prizes in An's CV, [BOXUP](https://truongminhdatportfolio.io.vn/work-indoor-season.html), [HumanLog](https://humanlog.innoex.vn/vi/demo-day-humanlog-2025/), two [VNPT and LPBank prizes](https://truongminhdatportfolio.io.vn/work-neutral-ground.html), [SV.STARTUP UEH and MoMo](https://quanhoang.io.vn/#awards), [Sea × OpenAI](https://codexhackathon.sea.com/), IoT Challenge [2025](https://fce.uit.edu.vn/dang-ky-tham-gia-cuoc-thi-iot-challenge-2025/) and [2026](https://sict.haui.edu.vn/vn/thong-bao/thong-bao-phat-dong-cuoc-thi-iot-challenge-2026/71733), An's national chemistry award and the [Southern Region AI Olympiad](https://phuoc-os.vercel.app/portfolio/awards/olympiad-ai-2026.jpg).
-- Values in millions of VND are 140 for the combined VNPT and LPBank awards per Quân's CV, 10 each for HumanLog and MoMo, 5 for BOXUP and 15 for IoT Challenge 2025. For the 2026 IoT and Codex prizes the estimates are 25 and 375 million VND respectively, using a fixed conversion assumption of 25,000 VND per US dollar. The unrounded sum is 580 million VND.
+## Run locally
+
+With Git and Node.js installed, run the following in a terminal.
+
+```sh
+git clone https://github.com/leazua/savina.git
+cd savina
+node preview.cjs
+```
+
+Open [localhost on port 4196](http://127.0.0.1:4196/). The preview server uses Node’s built-in modules. Three.js and Inter ship with the site. External demos and slide decks need an internet connection.
+
+## Editing the site
+
+| To change | Start here |
+| :--- | :--- |
+| Page structure and navigation | [index.html](./dist/index.html) · [main.js](./dist/main.js) |
+| Project copy, evidence and demos | [cases.js](./dist/cases.js) · [showcase.js](./dist/showcase.js) |
+| Team profiles, awards and project cards | [people.js](./dist/people.js) · [catalog.js](./dist/catalog.js) · [gallery.js](./dist/gallery.js) |
+| Flight timing and scroll feel | [pace.js](./dist/pace.js) · [journey.js](./dist/journey.js) · [scroll.js](./dist/scroll.js) |
+
+Vercel publishes [`dist/`](./dist/) from `main` with [this configuration](./vercel.json). The files in that directory are the editable site source.
+
+[Scene guide](./docs/guide.md) · [Asset credits and licenses](./docs/guide.md#scene-credits-and-licenses) · [How the team totals are counted](./docs/guide.md#how-the-team-totals-are-counted)
